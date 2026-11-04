@@ -13,7 +13,7 @@ config_version=5
 config/name="Game Off '26 VECTOR"
 run/main_scene="uid://bwb5hdx2wwyte"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://Idea 1/icon.svg"
 
 [display]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://gfftvav5ganm"]
 
-[ext_resource type="Script" uid="uid://vn7twx8eng1c" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="PackedScene" uid="uid://6k6u8xvk0ba1" path="res://ui.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://vn7twx8eng1c" path="res://Idea 1/idea1_player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://6k6u8xvk0ba1" path="res://Idea 1/idea1_ui.tscn" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 size = Vector2(75, 75)

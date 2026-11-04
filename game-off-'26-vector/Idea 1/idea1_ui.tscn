@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://6k6u8xvk0ba1"]
 
-[ext_resource type="Script" uid="uid://bu4wtu8wpqvmu" path="res://ui.gd" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://bu4wtu8wpqvmu" path="res://Idea 1/idea1_ui.gd" id="1_owfnj"]
 
 [sub_resource type="FontFile" id="FontFile_xb563"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
 cache/0/variation_coordinates = {}
 cache/0/face_index = 0
 cache/0/embolden = 0.0
@@ -427,7 +430,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_fyqef")
+script = ExtResource("1_owfnj")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=137764535]
 

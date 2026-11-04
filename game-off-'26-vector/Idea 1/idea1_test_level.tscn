@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwb5hdx2wwyte"]
 
-[ext_resource type="PackedScene" uid="uid://gfftvav5ganm" path="res://player.tscn" id="1_gojnm"]
+[ext_resource type="PackedScene" uid="uid://gfftvav5ganm" path="res://Idea 1/idea1_player.tscn" id="1_qc6go"]
 
 [sub_resource type="Gradient" id="Gradient_hsoxx"]
 offsets = PackedFloat32Array(0.85542166, 1)
@@ -21,5 +21,5 @@ position = Vector2(1149, 696)
 scale = Vector2(5.383333, 5.8592596)
 texture = SubResource("NoiseTexture2D_1c2mv")
 
-[node name="Player" parent="." unique_id=1725771242 instance=ExtResource("1_gojnm")]
+[node name="Player" parent="." unique_id=1725771242 instance=ExtResource("1_qc6go")]
 position = Vector2(487, 349)
