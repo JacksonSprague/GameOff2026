@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://gfftvav5ganm"]
+
+[ext_resource type="Script" uid="uid://vn7twx8eng1c" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://6k6u8xvk0ba1" path="res://ui.tscn" id="2_onrkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
+size = Vector2(75, 75)
+
+[sub_resource type="Gradient" id="Gradient_4flbx"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.45490196, 0.32941177, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_onrkg"]
+gradient = SubResource("Gradient_4flbx")
+width = 75
+height = 75
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_onrkg"]
+offsets = PackedFloat32Array(0.4307229, 1)
+colors = PackedColorArray(0.34497112, 0.61951363, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i3pqv"]
+gradient = SubResource("Gradient_onrkg")
+
+[node name="Player" type="CharacterBody2D" unique_id=1050350491]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=204887298]
+shape = SubResource("RectangleShape2D_sh265")
+
+[node name="Player" type="Sprite2D" parent="." unique_id=438438811]
+texture = SubResource("GradientTexture2D_onrkg")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=710218479]
+
+[node name="Pointer" type="Sprite2D" parent="Pivot" unique_id=1548268232]
+position = Vector2(86, 0)
+scale = Vector2(1, 0.1875)
+texture = SubResource("GradientTexture2D_i3pqv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1238521915]
+zoom = Vector2(0.75, 0.75)
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="UI" parent="." unique_id=923389376 instance=ExtResource("2_onrkg")]
