@@ -14,18 +14,6 @@ height = 1080
 noise = SubResource("FastNoiseLite_gojnm")
 color_ramp = SubResource("Gradient_hsoxx")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gojnm"]
-size = Vector2(512, 128)
-
-[sub_resource type="Gradient" id="Gradient_1c2mv"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.34542543, 0.43432066, 0.5390249, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_f7g2b"]
-gradient = SubResource("Gradient_1c2mv")
-width = 512
-height = 128
-
 [node name="TestLevel" type="Node2D" unique_id=1230819246]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=887182911]
@@ -35,31 +23,3 @@ texture = SubResource("NoiseTexture2D_1c2mv")
 
 [node name="Player" parent="." unique_id=1725771242 instance=ExtResource("1_gojnm")]
 position = Vector2(487, 349)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=582320826]
-position = Vector2(480, 132)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1369171271]
-shape = SubResource("RectangleShape2D_gojnm")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1196504111]
-texture = SubResource("GradientTexture2D_f7g2b")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1660497232]
-position = Vector2(479, 539)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=339668555]
-shape = SubResource("RectangleShape2D_gojnm")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=1320694905]
-texture = SubResource("GradientTexture2D_f7g2b")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=120284368]
-position = Vector2(293, 351)
-rotation = -1.5707964
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1600422739]
-shape = SubResource("RectangleShape2D_gojnm")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=960177069]
-texture = SubResource("GradientTexture2D_f7g2b")
