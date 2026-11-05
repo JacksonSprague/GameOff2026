@@ -1,29 +1,48 @@
+
 extends CharacterBody2D
 
+const SPEED = 400.0
+const JUMP_VELOCITY = -500.0
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+@export var gravity_strength: float = 980.0
+
+var gravity_direction: Vector2 = Vector2.DOWN
 
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	# Apply gravity
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += gravity_direction * gravity_strength * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	# Get movement direction
 	var direction := Input.get_axis("ui_left", "ui_right")
+
+	# Calculate movement relative to gravity
+	var right_direction := Vector2(
+		gravity_direction.y,
+		-gravity_direction.x
+	)
+
 	if direction:
-		velocity.x = direction * SPEED
+		velocity += right_direction * direction * SPEED * delta
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-	
+		var horizontal_velocity = velocity.dot(right_direction)
+		velocity -= right_direction * horizontal_velocity
+
+	# Shift gravity
 	if Input.is_action_just_pressed("Interact"):
-		print("gravity")
-		ProjectSettings.set_setting("physics/2d/default_gravity_vector", Vector2(0, -1))
+		shift_gravity()
+
+	# Update floor direction
+	up_direction = -gravity_direction
 
 	move_and_slide()
+
+
+func shift_gravity() -> void:
+	gravity_direction = Vector2(
+		-gravity_direction.y,
+		gravity_direction.x
+	)
+
+	velocity = Vector2.ZERO

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b7qk8je0q5ocs"]
+[gd_scene load_steps=8 format=3 uid="uid://b7qk8je0q5ocs"]
 
 [ext_resource type="PackedScene" uid="uid://btfrav0l5wgmp" path="res://Idea 2/idea_2_character.tscn" id="1_0u6h4"]
 
@@ -7,7 +7,7 @@ size = Vector2(2000, 30)
 
 [sub_resource type="Gradient" id="Gradient_7cemi"]
 offsets = PackedFloat32Array(1)
-colors = PackedColorArray(1, 0.72156864, 0.3372549, 1)
+colors = PackedColorArray(1, 0.721569, 0.337255, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_0ojha"]
 gradient = SubResource("Gradient_7cemi")
@@ -22,34 +22,34 @@ gradient = SubResource("Gradient_0u6h4")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heu5x"]
 size = Vector2(64, 64)
 
-[node name="TestLevel" type="Node2D" unique_id=1929146377]
+[node name="TestLevel" type="Node2D"]
 
-[node name="Platform" type="StaticBody2D" parent="." unique_id=1737246277]
+[node name="Platform" type="StaticBody2D" parent="."]
 position = Vector2(944, 1014)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1773268198]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
 shape = SubResource("RectangleShape2D_li6us")
 
-[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=1950038784]
+[node name="Sprite2D" type="Sprite2D" parent="Platform"]
 texture = SubResource("GradientTexture2D_0ojha")
 
-[node name="Platform2" type="StaticBody2D" parent="." unique_id=685616575]
+[node name="Platform2" type="StaticBody2D" parent="."]
 position = Vector2(948, 288)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1281621657]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
 shape = SubResource("RectangleShape2D_li6us")
 
-[node name="Sprite2D" type="Sprite2D" parent="Platform2" unique_id=889756227]
+[node name="Sprite2D" type="Sprite2D" parent="Platform2"]
 texture = SubResource("GradientTexture2D_0ojha")
 
-[node name="idea2_character" parent="." unique_id=381363708 instance=ExtResource("1_0u6h4")]
+[node name="idea2_character" parent="." instance=ExtResource("1_0u6h4")]
 position = Vector2(660, 841)
 
-[node name="TestItem" type="RigidBody2D" parent="." unique_id=1019500402]
+[node name="TestItem" type="RigidBody2D" parent="."]
 position = Vector2(1154, 706)
 
-[node name="TestShape" type="Sprite2D" parent="TestItem" unique_id=455639709]
+[node name="TestShape" type="Sprite2D" parent="TestItem"]
 texture = SubResource("GradientTexture2D_bo3pe")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TestItem" unique_id=370456593]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestItem"]
 shape = SubResource("RectangleShape2D_heu5x")
