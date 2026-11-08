@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Game Off '26"
 run/main_scene="uid://o0u426mhg3u6"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://BadIdeas/Idea 1/icon.svg"
 
 [display]
