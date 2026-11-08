@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 600.0
 const JUMP_VELOCITY = -1300
-const GRAV_MULT = 5
+const GRAV_MULT = 4
 
 
 func _physics_process(delta: float) -> void:

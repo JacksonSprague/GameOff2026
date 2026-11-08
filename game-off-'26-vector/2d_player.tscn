@@ -6,8 +6,8 @@
 size = Vector2(95, 95)
 
 [sub_resource type="Gradient" id="Gradient_a4541"]
-offsets = PackedFloat32Array(0.994012)
-colors = PackedColorArray(1, 0.53333336, 0.53333336, 1)
+offsets = PackedFloat32Array(0.974)
+colors = PackedColorArray(0.86297333, 0, 0.20818841, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ex6g5"]
 gradient = SubResource("Gradient_a4541")
@@ -24,5 +24,7 @@ shape = SubResource("RectangleShape2D_a4541")
 texture = SubResource("GradientTexture2D_ex6g5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=615953655]
+position = Vector2(0, -56)
 zoom = Vector2(1.3, 1.3)
 position_smoothing_enabled = true
+position_smoothing_speed = 10.0

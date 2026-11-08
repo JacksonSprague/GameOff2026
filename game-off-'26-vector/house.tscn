@@ -80,5 +80,12 @@ transform = Transform3D(-0.8196888, 3.1323353e-15, -7.165947e-08, 7.165947e-08, 
 mesh = SubResource("PlaneMesh_vy7fe")
 surface_material_override/0 = SubResource("StandardMaterial3D_6syyc")
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Screen" unique_id=1709842086]
+transform = Transform3D(1.2199752, 1.0643123e-07, 9.977106e-08, -1.0643135e-07, 0.0787278, 1.2174324, 9.977094e-08, -1.2174324, 0.0787278, 0.00057020783, -0.3424344, 0.09384084)
+spot_range = 3.602
+spot_attenuation = 3.6
+spot_angle = 82.79
+spot_angle_attenuation = 0.12500009
+
 [node name="3D Character" parent="." unique_id=433049338 instance=ExtResource("4_o1325")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.18882406, 0)
