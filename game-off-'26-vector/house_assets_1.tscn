@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://wjv6ktoyurd7"]
+
+[ext_resource type="PackedScene" uid="uid://cg0dt0e3gk88l" path="res://House Assets1.fbx" id="1_mi0a3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mi0a3"]
+size = Vector3(38.551758, 0.3408203, 52.77539)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fb7ol"]
+size = Vector3(1, 5.3526, 18.980469)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tilk3"]
+size = Vector3(7.454529, 2.515503, 4.2492676)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3qsef"]
+size = Vector3(1.2792969, 4.6778564, 4.272949)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ambmp"]
+size = Vector3(1, 4.491211, 2.6660156)
+
+[node name="House Assets1" unique_id=1752488503 instance=ExtResource("1_mi0a3")]
+
+[node name="Glass" parent="Window" parent_id_path=PackedInt32Array(1469317282) index="0" unique_id=1630034682]
+visible = false
+
+[node name="Glass_001" parent="Window" parent_id_path=PackedInt32Array(1469317282) index="1" unique_id=718338364]
+visible = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="18" unique_id=103698972]
+
+[node name="Floor" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=981712489]
+shape = SubResource("BoxShape3D_mi0a3")
+
+[node name="Wall1" type="CollisionShape3D" parent="StaticBody3D" index="1" unique_id=815462917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.345553, 2.1763, 0)
+shape = SubResource("BoxShape3D_fb7ol")
+
+[node name="Wall2" type="CollisionShape3D" parent="StaticBody3D" index="2" unique_id=308870805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6750894, 2.1763, 0)
+shape = SubResource("BoxShape3D_fb7ol")
+
+[node name="Wall3" type="CollisionShape3D" parent="StaticBody3D" index="3" unique_id=76472431]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9921937, 2.1763, -9.077493)
+shape = SubResource("BoxShape3D_fb7ol")
+
+[node name="Wall4" type="CollisionShape3D" parent="StaticBody3D" index="4" unique_id=1291636927]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9921937, 2.1763, 4.9593453)
+shape = SubResource("BoxShape3D_fb7ol")
+
+[node name="Bed" type="CollisionShape3D" parent="StaticBody3D" index="5" unique_id=41974551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5278902, 0.75775146, -4.989849)
+shape = SubResource("BoxShape3D_tilk3")
+
+[node name="Bookshelf" type="CollisionShape3D" parent="StaticBody3D" index="6" unique_id=573427806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.186288, 1.8389282, -5.3919473)
+shape = SubResource("BoxShape3D_3qsef")
+
+[node name="Dresser" type="CollisionShape3D" parent="StaticBody3D" index="7" unique_id=2017249696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7662024, 1.7456057, 1.771523)
+shape = SubResource("BoxShape3D_ambmp")

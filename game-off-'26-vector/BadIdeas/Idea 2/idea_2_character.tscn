@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btfrav0l5wgmp"]
 
-[ext_resource type="Script" uid="uid://d10qbrofki5v8" path="res://Idea 2/idea_2_character.gd" id="1_tsnvb"]
+[ext_resource type="Script" uid="uid://d10qbrofki5v8" path="res://BadIdeas/Idea 2/idea_2_character.gd" id="1_tsnvb"]
 
 [sub_resource type="Gradient" id="Gradient_fy42s"]
 

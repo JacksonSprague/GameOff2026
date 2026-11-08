@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6k6u8xvk0ba1"]
 
-[ext_resource type="Script" uid="uid://bu4wtu8wpqvmu" path="res://Idea 1/idea1_ui.gd" id="1_owfnj"]
+[ext_resource type="Script" uid="uid://bu4wtu8wpqvmu" path="res://BadIdeas/Idea 1/idea1_ui.gd" id="1_owfnj"]
 
 [sub_resource type="FontFile" id="FontFile_xb563"]
 subpixel_positioning = 0
