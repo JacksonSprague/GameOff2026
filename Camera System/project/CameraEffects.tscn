@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ctu1gmn7r3nhn"]
+
+[ext_resource type="Script" uid="uid://bob2pi7y7qx3l" path="res://camera_effects.gd" id="1_7oal4"]
+[ext_resource type="Shader" uid="uid://cff1qw5rcjdpk" path="res://Scanlines.gdshader" id="1_aoum7"]
+[ext_resource type="Shader" uid="uid://c84ch30svrtqb" path="res://Noise.gdshader" id="2_esl2a"]
+[ext_resource type="Shader" uid="uid://ca5o8l8j2ocgf" path="res://Flicker.gdshader" id="3_cnlyf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3ndx"]
+shader = ExtResource("1_aoum7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ma5us"]
+shader = ExtResource("2_esl2a")
+shader_parameter/noise_strength = 0.030000001425
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cnlyf"]
+shader = ExtResource("3_cnlyf")
+shader_parameter/flicker_strength = 0.08
+shader_parameter/flicker_speed = 2.082000051395
+
+[node name="CameraEffects" type="Control" unique_id=227147668]
+z_index = -2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1113.0
+offset_bottom = 609.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7oal4")
+
+[node name="Scanlines" type="ColorRect" parent="." unique_id=2079073159]
+material = SubResource("ShaderMaterial_d3ndx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Noise" type="ColorRect" parent="." unique_id=264428461]
+material = SubResource("ShaderMaterial_ma5us")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Flicker" type="ColorRect" parent="." unique_id=1572985738]
+material = SubResource("ShaderMaterial_cnlyf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

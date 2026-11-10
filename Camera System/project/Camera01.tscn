@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dblkw07c4n0wn"]
+
+[ext_resource type="PackedScene" uid="uid://bqa1dnlmy3p85" path="res://camera_ui.tscn" id="1_3omuk"]
+[ext_resource type="Texture2D" uid="uid://2qputqc5laha" path="res://kitcehn.png" id="2_b8onq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fp8kb"]
+
+[node name="Camera01" type="Node3D" unique_id=909542783]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=339290365]
+mesh = SubResource("BoxMesh_fp8kb")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=212766314]
+transform = Transform3D(0.86399823, -0.23305336, 0.44631073, 0.0061546816, 0.89124787, 0.45347485, -0.5034573, -0.38905454, 0.7714709, 1.1565629, 1.0092872, 1.8720045)
+
+[node name="CameraUI" parent="." unique_id=255156795 instance=ExtResource("1_3omuk")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=538169520]
+texture_filter = 1
+position = Vector2(554, 97)
+scale = Vector2(0.35800308, 0.36821708)
+texture = ExtResource("2_b8onq")

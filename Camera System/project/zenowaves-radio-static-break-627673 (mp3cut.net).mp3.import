@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c20i5iysvf8np"
+path="res://.godot/imported/zenowaves-radio-static-break-627673 (mp3cut.net).mp3-f6683c251ed896ecc13afd94e4b283df.mp3str"
+
+[deps]
+
+source_file="res://zenowaves-radio-static-break-627673 (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/zenowaves-radio-static-break-627673 (mp3cut.net).mp3-f6683c251ed896ecc13afd94e4b283df.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

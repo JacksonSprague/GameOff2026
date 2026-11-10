@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bgvmnpb4x8wmg"]
+
+[ext_resource type="Texture2D" uid="uid://bid8ofoxjys2h" path="res://LivingRoom.png" id="1_2iy4y"]
+[ext_resource type="PackedScene" uid="uid://bqa1dnlmy3p85" path="res://camera_ui.tscn" id="2_mglv3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yposm"]
+size = Vector3(10.424194, 0.50878906, 6.057617)
+
+[sub_resource type="PrismMesh" id="PrismMesh_fp8kb"]
+
+[node name="Camera01" type="Node3D" unique_id=909542783]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1918571859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47317362, -0.24560547, 1.1879883)
+mesh = SubResource("BoxMesh_yposm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=489680517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.578032, 2.1582057)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=961245090]
+z_index = 1
+texture_filter = 1
+position = Vector2(554, 110.06)
+scale = Vector2(0.35800308, 0.36821708)
+texture = ExtResource("1_2iy4y")
+
+[node name="CameraUI" parent="." unique_id=255156795 instance=ExtResource("2_mglv3")]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=748788998]
+transform = Transform3D(0.018543601, 0, 0.9998281, 0, 1, 0, -0.9998281, 0, 0.018543601, 0.009180069, 0.4780426, -0.8766331)
+mesh = SubResource("PrismMesh_fp8kb")
