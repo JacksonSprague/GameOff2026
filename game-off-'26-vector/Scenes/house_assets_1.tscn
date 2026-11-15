@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://wjv6ktoyurd7"]
+[gd_scene format=3 uid="uid://wjv6ktoyurd7"]
 
-[ext_resource type="PackedScene" uid="uid://cg0dt0e3gk88l" path="res://House Assets1.fbx" id="1_mi0a3"]
+[ext_resource type="PackedScene" uid="uid://cg0dt0e3gk88l" path="res://Assets/3d Models/House/House Assets1.fbx" id="1_mi0a3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mi0a3"]
 size = Vector3(38.5518, 0.34082, 52.7754)

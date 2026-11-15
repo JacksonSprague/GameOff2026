@@ -1,7 +1,7 @@
-[gd_scene load_steps=9 format=4 uid="uid://d3k4whu0lmanx"]
+[gd_scene format=4 uid="uid://d3k4whu0lmanx"]
 
-[ext_resource type="Texture2D" uid="uid://dp5k55u5qarcw" path="res://TilemapTemplateWhite.png" id="1_8b06n"]
-[ext_resource type="PackedScene" uid="uid://d4fs2ff2ekr81" path="res://2d_player.tscn" id="2_k0l8m"]
+[ext_resource type="Texture2D" uid="uid://dp5k55u5qarcw" path="res://Assets/Textures/TilemapTemplateWhite.png" id="1_8b06n"]
+[ext_resource type="PackedScene" uid="uid://d4fs2ff2ekr81" path="res://Scenes/2d_player.tscn" id="2_k0l8m"]
 
 [sub_resource type="Gradient" id="Gradient_k0l8m"]
 offsets = PackedFloat32Array(0.022, 0.99)
