@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://o0u426mhg3u6"]
 
-[ext_resource type="PackedScene" uid="uid://g0g2j5s2ys2x" path="res://Assets/3d Models/House/House Assets2.fbx" id="1_metfq"]
-[ext_resource type="PackedScene" uid="uid://wjv6ktoyurd7" path="res://Scenes/house_assets_1.tscn" id="2_6syyc"]
+[ext_resource type="PackedScene" uid="uid://b4rljgeises4t" path="res://updated_house.tscn" id="1_3jr7h"]
 [ext_resource type="PackedScene" uid="uid://d3k4whu0lmanx" path="res://Scenes/2D_Game.tscn" id="3_6syyc"]
 [ext_resource type="PackedScene" uid="uid://x7nn17ei40oa" path="res://Scenes/3d_character.tscn" id="4_o1325"]
 
@@ -30,17 +29,12 @@ emission_texture = SubResource("ViewportTexture_6syyc")
 
 [node name="House" type="Node3D" unique_id=1785831288]
 
-[node name="House Assets3" parent="." unique_id=149903712 instance=ExtResource("1_metfq")]
-
-[node name="House Assets4" parent="." unique_id=982518522 instance=ExtResource("1_metfq")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.326566, 0, 0.595092)
+[node name="Updated House2" parent="." unique_id=124854392 instance=ExtResource("1_3jr7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001522541, 0.0031731129, 0.00068473816)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1294300298]
 transform = Transform3D(0.886652, 0.0354227, 0.461079, -0.0234452, -0.992336, 0.121322, 0.461843, -0.11838, -0.879026, 0, 0, 0)
 shadow_enabled = true
-
-[node name="House Assets2" parent="." unique_id=1236622410 instance=ExtResource("2_6syyc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000304461, 0.0014751, 0.00500011)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=343744761]
 environment = SubResource("Environment_metfq")
@@ -76,7 +70,7 @@ render_target_update_mode = 4
 [node name="2D Game" parent="SubViewport" unique_id=698532591 instance=ExtResource("3_6syyc")]
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=1131793923]
-transform = Transform3D(-0.819689, 3.13234e-15, -7.16595e-08, 7.16595e-08, 3.58297e-08, -0.819689, 0, -0.819689, -3.58297e-08, 0.276154, 2.40918, 4.15282)
+transform = Transform3D(-0.59, 8.908752e-08, -3.894139e-15, 0, -2.5789719e-08, -0.59, -8.908752e-08, -0.59, 2.5789719e-08, 0.121908456, 1.7333312, 5.715933)
 mesh = SubResource("PlaneMesh_vy7fe")
 surface_material_override/0 = SubResource("StandardMaterial3D_6syyc")
 

@@ -5,15 +5,15 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsltu"]
 radius = 0.589844
-height = 2.5863
+height = 2.3
 
-[node name="3D Character" type="CharacterBody3D"]
+[node name="3D Character" type="CharacterBody3D" unique_id=1916148388]
 script = ExtResource("1_3217k")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.30511, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=509154335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1609035, 0)
 shape = SubResource("CapsuleShape3D_rsltu")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22829, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1510096455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1139264, 0)
 script = ExtResource("2_h2edv")
