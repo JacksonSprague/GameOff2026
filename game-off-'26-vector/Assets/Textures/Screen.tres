@@ -1,3 +1,4 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cx5un54gqs01v"]
 
 [resource]
+emission_enabled = true
