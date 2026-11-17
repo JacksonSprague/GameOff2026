@@ -1,6 +1,28 @@
 [gd_scene format=3 uid="uid://neswvivs6ga5"]
 
-[ext_resource type="Texture2D" uid="uid://1r0pivvk3bxl" path="res://Assets/CameraStuff/Cam1.png" id="1_6f0qm"]
+[ext_resource type="Texture2D" uid="uid://ck4a5kitmwh1e" path="res://Assets/CameraStuff/Cam2.png" id="1_ao8ya"]
+[ext_resource type="Texture2D" uid="uid://j4r8nnm4m88h" path="res://Assets/CameraStuff/BlankLayout.png" id="2_ao8ya"]
+[ext_resource type="Texture2D" uid="uid://cl07d58yu8o47" path="res://Assets/CameraStuff/Border1.png" id="3_k7nel"]
+[ext_resource type="VideoStream" uid="uid://c02c0gwf7sdvi" path="res://Assets/CameraStuff/Untitled design.ogv" id="3_xa5hc"]
+[ext_resource type="Texture2D" uid="uid://3lvcsghcegka" path="res://Assets/CameraStuff/Border2.png" id="4_xa5hc"]
+[ext_resource type="PackedScene" uid="uid://bsmj4wu6snjlt" path="res://Scenes/Camera Scenes/camera_effects.tscn" id="6_dnsuv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eb3w3"]
+load_path = "res://.godot/imported/Cam1.png-39fb20b93290c8713a768b14086845e8.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_taomt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_k7nel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xa5hc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [node name="CameraUI" type="Control" unique_id=126193551]
 layout_mode = 3
@@ -11,7 +33,51 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Camera1" type="TextureButton" parent="." unique_id=991379830]
+z_index = 1
+texture_filter = 1
+layout_mode = 0
+offset_left = 1589.0
+offset_top = 879.0
+offset_right = 2045.0
+offset_bottom = 1309.0
+scale = Vector2(0.25, 0.25)
+offset_transform_scale = Vector2(0.34, 0.34)
+texture_normal = SubResource("CompressedTexture2D_eb3w3")
+
+[node name="Camera2" type="TextureButton" parent="." unique_id=1578864113]
+z_index = 1
+texture_filter = 1
+layout_mode = 0
+offset_left = 1451.0
+offset_top = 638.0
+offset_right = 1907.0
+offset_bottom = 1068.0
+scale = Vector2(0.25, 0.25)
+offset_transform_scale = Vector2(0.34, 0.34)
+texture_normal = ExtResource("1_ao8ya")
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1476113989]
+texture_filter = 1
+position = Vector2(1508, 735)
+scale = Vector2(0.39047617, 0.40011638)
+texture = ExtResource("2_ao8ya")
+
+[node name="StaticTransition" type="VideoStreamPlayer" parent="." unique_id=19340713]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture_normal = ExtResource("1_6f0qm")
+stream = ExtResource("3_xa5hc")
+expand = true
+loop = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1278650546]
+texture_filter = 1
+position = Vector2(976, 546.5)
+scale = Vector2(0.69907737, 0.5903805)
+sprite_frames = SubResource("SpriteFrames_taomt")
+autoplay = "default"
+frame = 1
+frame_progress = 0.055117913
+
+[node name="CameraEffects" parent="." unique_id=582970911 instance=ExtResource("6_dnsuv")]
+layout_mode = 0

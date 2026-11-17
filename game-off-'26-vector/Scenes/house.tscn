@@ -33,7 +33,7 @@ emission_texture = SubResource("ViewportTexture_6syyc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001522541, 0.0031731129, 0.00068473816)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1294300298]
-transform = Transform3D(0.886652, 0.0354227, 0.461079, -0.0234452, -0.992336, 0.121322, 0.461843, -0.11838, -0.879026, 0, 0, 0)
+transform = Transform3D(0.88665175, 0.035422575, 0.46107888, -0.46136975, 2.8923154e-05, 0.8872081, 0.031413227, -0.9993723, 0.016369276, 0, 0, 0)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=343744761]
@@ -89,3 +89,8 @@ spot_angle_attenuation = 0.125
 [node name="3D Character" parent="." unique_id=921434978 instance=ExtResource("4_o1325")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.188824, 0)
 visible = false
+
+[node name="Cameras" type="Node3D" parent="." unique_id=1907977798]
+
+[node name="Camera1" type="Camera3D" parent="Cameras" unique_id=790662124]
+transform = Transform3D(-0.80876327, 0.11442267, -0.5768964, -0.02542237, 0.973174, 0.22866121, 0.5875847, 0.19959885, -0.78415835, -9.8158, 3.451232, 0.1755166)
