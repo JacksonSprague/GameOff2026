@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://o0u426mhg3u6"]
+[gd_scene load_steps=9 format=3 uid="uid://o0u426mhg3u6"]
 
 [ext_resource type="PackedScene" uid="uid://b4rljgeises4t" path="res://updated_house.tscn" id="1_3jr7h"]
 [ext_resource type="PackedScene" uid="uid://d3k4whu0lmanx" path="res://Scenes/2D_Game.tscn" id="3_6syyc"]
+[ext_resource type="Material" uid="uid://cx5un54gqs01v" path="res://Assets/Textures/Screen.tres" id="3_iqtyj"]
 [ext_resource type="PackedScene" uid="uid://x7nn17ei40oa" path="res://Scenes/3d_character.tscn" id="4_o1325"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_metfq"]
@@ -19,27 +20,19 @@ tonemap_mode = 2
 [sub_resource type="PlaneMesh" id="PlaneMesh_vy7fe"]
 size = Vector2(1.92, 1.08)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_6syyc"]
-viewport_path = NodePath("SubViewport")
+[node name="House" type="Node3D"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6syyc"]
-resource_local_to_scene = true
-emission_enabled = true
-emission_texture = SubResource("ViewportTexture_6syyc")
+[node name="Updated House2" parent="." instance=ExtResource("1_3jr7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00152254, 0.00317311, 0.000684738)
 
-[node name="House" type="Node3D" unique_id=1785831288]
-
-[node name="Updated House2" parent="." unique_id=124854392 instance=ExtResource("1_3jr7h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001522541, 0.0031731129, 0.00068473816)
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1294300298]
-transform = Transform3D(0.88665175, 0.035422575, 0.46107888, -0.46136975, 2.8923154e-05, 0.8872081, 0.031413227, -0.9993723, 0.016369276, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.886652, 0.0354226, 0.461079, -0.46137, 2.89232e-05, 0.887208, 0.0314132, -0.999372, 0.0163693, 0, 0, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=343744761]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_metfq")
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=2033109478]
+[node name="OmniLight3D2" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.41038, 4.20132, 4.35347)
 visible = false
 light_color = Color(1, 0.847059, 0.698039, 1)
@@ -52,7 +45,7 @@ omni_range = 8.66672
 omni_attenuation = 0.505
 omni_shadow_mode = 0
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1995010557]
+[node name="OmniLight3D3" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.83129, 4.20132, 4.35347)
 visible = false
 light_color = Color(1, 0.847059, 0.698039, 1)
@@ -65,32 +58,28 @@ omni_range = 8.66672
 omni_attenuation = 0.505
 omni_shadow_mode = 0
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=2084089389]
+[node name="SubViewport" type="SubViewport" parent="."]
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="2D Game" parent="SubViewport" unique_id=698532591 instance=ExtResource("3_6syyc")]
-visible = false
+[node name="2D Game" parent="SubViewport" instance=ExtResource("3_6syyc")]
 
-[node name="Screen" type="MeshInstance3D" parent="." unique_id=1131793923]
-transform = Transform3D(-0.59, 8.908752e-08, -3.894139e-15, 0, -2.5789719e-08, -0.59, -8.908752e-08, -0.59, 2.5789719e-08, 0.121908456, 1.7333312, 5.715933)
-visible = false
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.59, 8.90875e-08, -3.89414e-15, 0, -2.57897e-08, -0.59, -8.90875e-08, -0.59, 2.57897e-08, 0.121908, 1.73333, 5.71593)
 mesh = SubResource("PlaneMesh_vy7fe")
-surface_material_override/0 = SubResource("StandardMaterial3D_6syyc")
+surface_material_override/0 = ExtResource("3_iqtyj")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Screen" unique_id=1703560171]
+[node name="SpotLight3D" type="SpotLight3D" parent="Screen"]
 transform = Transform3D(1.21998, 1.06431e-07, 9.97711e-08, -1.06431e-07, 0.0787278, 1.21743, 9.97709e-08, -1.21743, 0.0787278, 0.000570208, -0.342434, 0.0938408)
-visible = false
 spot_range = 3.602
 spot_attenuation = 3.6
 spot_angle = 82.79
 spot_angle_attenuation = 0.125
 
-[node name="3D Character" parent="." unique_id=921434978 instance=ExtResource("4_o1325")]
+[node name="3D Character" parent="." instance=ExtResource("4_o1325")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.188824, 0)
-visible = false
 
-[node name="Cameras" type="Node3D" parent="." unique_id=1907977798]
+[node name="Cameras" type="Node3D" parent="."]
 
-[node name="Camera1" type="Camera3D" parent="Cameras" unique_id=790662124]
-transform = Transform3D(-0.80876327, 0.11442267, -0.5768964, -0.02542237, 0.973174, 0.22866121, 0.5875847, 0.19959885, -0.78415835, -9.8158, 3.451232, 0.1755166)
+[node name="Camera1" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-0.808763, 0.114423, -0.576896, -0.0254224, 0.973174, 0.228661, 0.587585, 0.199599, -0.784158, -9.8158, 3.45123, 0.175517)

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bwb5hdx2wwyte"]
+[gd_scene load_steps=5 format=3 uid="uid://bwb5hdx2wwyte"]
 
 [ext_resource type="PackedScene" uid="uid://gfftvav5ganm" path="res://BadIdeas/Idea 1/idea1_player.tscn" id="1_qc6go"]
 

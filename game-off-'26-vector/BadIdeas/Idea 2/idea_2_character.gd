@@ -1,10 +1,10 @@
 
 extends CharacterBody2D
 
-const SPEED = 400.0
-const JUMP_VELOCITY = -500.0
+const SPEED = 700.0
+const JUMP_VELOCITY = -110000.0
 
-@export var gravity_strength: float = 980.0
+@export var gravity_strength: float = 800.0
 
 var gravity_direction: Vector2 = Vector2.DOWN
 
