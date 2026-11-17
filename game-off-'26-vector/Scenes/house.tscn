@@ -41,6 +41,7 @@ environment = SubResource("Environment_metfq")
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=2033109478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.41038, 4.20132, 4.35347)
+visible = false
 light_color = Color(1, 0.847059, 0.698039, 1)
 light_energy = 1.947
 light_size = 0.411
@@ -53,6 +54,7 @@ omni_shadow_mode = 0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1995010557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.83129, 4.20132, 4.35347)
+visible = false
 light_color = Color(1, 0.847059, 0.698039, 1)
 light_energy = 1.947
 light_size = 0.411
@@ -68,14 +70,17 @@ size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="2D Game" parent="SubViewport" unique_id=698532591 instance=ExtResource("3_6syyc")]
+visible = false
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=1131793923]
 transform = Transform3D(-0.59, 8.908752e-08, -3.894139e-15, 0, -2.5789719e-08, -0.59, -8.908752e-08, -0.59, 2.5789719e-08, 0.121908456, 1.7333312, 5.715933)
+visible = false
 mesh = SubResource("PlaneMesh_vy7fe")
 surface_material_override/0 = SubResource("StandardMaterial3D_6syyc")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Screen" unique_id=1703560171]
 transform = Transform3D(1.21998, 1.06431e-07, 9.97711e-08, -1.06431e-07, 0.0787278, 1.21743, 9.97709e-08, -1.21743, 0.0787278, 0.000570208, -0.342434, 0.0938408)
+visible = false
 spot_range = 3.602
 spot_attenuation = 3.6
 spot_angle = 82.79
@@ -83,3 +88,4 @@ spot_angle_attenuation = 0.125
 
 [node name="3D Character" parent="." unique_id=921434978 instance=ExtResource("4_o1325")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.188824, 0)
+visible = false
