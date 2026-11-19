@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://o0u426mhg3u6"]
 
-[ext_resource type="PackedScene" uid="uid://b4rljgeises4t" path="res://updated_house.tscn" id="1_u5tfj"]
 [ext_resource type="PackedScene" uid="uid://d3k4whu0lmanx" path="res://Scenes/2D_Game.tscn" id="2_d7e5y"]
+[ext_resource type="PackedScene" uid="uid://5ftqt0mnpwfk" path="res://Assets/3d Models/House (2.0).fbx" id="3_g50xp"]
 [ext_resource type="PackedScene" uid="uid://x7nn17ei40oa" path="res://Scenes/3d_character.tscn" id="4_ykp4j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_metfq"]
@@ -29,9 +29,6 @@ emission_enabled = true
 emission_texture = SubResource("ViewportTexture_ub7ci")
 
 [node name="House" type="Node3D" unique_id=510869077]
-
-[node name="Updated House2" parent="." unique_id=176116599 instance=ExtResource("1_u5tfj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00152254, 0.00317311, 0.000684738)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=94848333]
 transform = Transform3D(0.886652, 0.0354226, 0.461079, -0.46137, 2.89232e-05, 0.887208, 0.0314132, -0.999372, 0.0163693, 0, 0, 0)
@@ -92,3 +89,5 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.1
 
 [node name="Camera1" type="Camera3D" parent="Cameras" unique_id=1395329201]
 transform = Transform3D(-0.808763, 0.114423, -0.576896, -0.0254224, 0.973174, 0.228661, 0.587585, 0.199599, -0.784158, -9.8158, 3.45123, 0.175517)
+
+[node name="House (2_0)" parent="." unique_id=1733370261 instance=ExtResource("3_g50xp")]
