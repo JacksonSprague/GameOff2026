@@ -2,23 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqqyncrvj4gwg"
-path="res://.godot/imported/House Assets_Baseball_Bat_Mat_Albedo.png-f63d64b0d9ec9c69452aad951914ba30.ctex"
+uid="uid://cme2vjy7qec7v"
+path.s3tc="res://.godot/imported/House Assets (2_Tremendous Three.png-d55c61582fc6e8b751d46281c9913b1a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "518a8c07dc537163fd4f5842cb41225e"
+"md5": "83eaa38cb39f120cf067c59182f26eea"
 }
 
 [deps]
 
-source_file="res://Assets/3d Models/House/House Assets_Baseball_Bat_Mat_Albedo.png"
-dest_files=["res://.godot/imported/House Assets_Baseball_Bat_Mat_Albedo.png-f63d64b0d9ec9c69452aad951914ba30.ctex"]
+source_file="res://Assets/3d Models/House2.0/House Assets (2_Tremendous Three.png"
+dest_files=["res://.godot/imported/House Assets (2_Tremendous Three.png-d55c61582fc6e8b751d46281c9913b1a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

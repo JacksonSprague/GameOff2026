@@ -2,23 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckkw3c3vavbdb"
-path="res://.godot/imported/House Assets_Keyboard_base_Normal.png-0a124cda30a34bb60d4c637f00220589.ctex"
+uid="uid://cypspnqmh1t6r"
+path.s3tc="res://.godot/imported/House Assets (2_Baseball_Mat_Albedo.png-457bd0f915af3f9d1e92682dbc24fd14.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "3dbe99bce85d080dad95fc65205b52c4"
+"md5": "42d3f7b05060e7462838de7d3bff42de"
 }
 
 [deps]
 
-source_file="res://Assets/3d Models/House/House Assets_Keyboard_base_Normal.png"
-dest_files=["res://.godot/imported/House Assets_Keyboard_base_Normal.png-0a124cda30a34bb60d4c637f00220589.ctex"]
+source_file="res://Assets/3d Models/House2.0/House Assets (2_Baseball_Mat_Albedo.png"
+dest_files=["res://.godot/imported/House Assets (2_Baseball_Mat_Albedo.png-457bd0f915af3f9d1e92682dbc24fd14.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

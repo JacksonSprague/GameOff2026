@@ -2,10 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clgdgua63yryd"
-path="res://.godot/imported/House Assets_Keyboard_details_BaseColor.png-b875b53a5cd5f633de844b5e59ecf9ba.ctex"
+uid="uid://dn5oxnjocr6tr"
+path.s3tc="res://.godot/imported/House Assets (2_Keyboard_details_BaseColor.png-1583ebbca8256a7cd21aed4441201686.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b1aef8710e6ecbae24576ab8805f6243"
@@ -13,12 +14,12 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/3d Models/House/House Assets_Keyboard_details_BaseColor.png"
-dest_files=["res://.godot/imported/House Assets_Keyboard_details_BaseColor.png-b875b53a5cd5f633de844b5e59ecf9ba.ctex"]
+source_file="res://Assets/3d Models/House2.0/House Assets (2_Keyboard_details_BaseColor.png"
+dest_files=["res://.godot/imported/House Assets (2_Keyboard_details_BaseColor.png-1583ebbca8256a7cd21aed4441201686.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

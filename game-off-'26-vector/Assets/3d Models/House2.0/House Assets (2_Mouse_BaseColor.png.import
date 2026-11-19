@@ -2,23 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://i2cntws0mhy4"
-path="res://.godot/imported/House Assets_Coffee Cup White Filled Height.png-988d64146a723fb8549d3aa7bdbe8806.ctex"
+uid="uid://dbx5t767s5by5"
+path.s3tc="res://.godot/imported/House Assets (2_Mouse_BaseColor.png-a9ad2552259a44b9f78df32b5726389d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "80dc91ec5d3a9d3e9b4ff7955b374d3e"
+"md5": "4edd4a885f328a39fcc09cc636cd5dad"
 }
 
 [deps]
 
-source_file="res://Assets/3d Models/House/House Assets_Coffee Cup White Filled Height.png"
-dest_files=["res://.godot/imported/House Assets_Coffee Cup White Filled Height.png-988d64146a723fb8549d3aa7bdbe8806.ctex"]
+source_file="res://Assets/3d Models/House2.0/House Assets (2_Mouse_BaseColor.png"
+dest_files=["res://.godot/imported/House Assets (2_Mouse_BaseColor.png-a9ad2552259a44b9f78df32b5726389d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

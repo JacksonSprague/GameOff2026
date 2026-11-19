@@ -2,23 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bb2ite8cj2vv0"
-path="res://.godot/imported/House Assets_Keyboard_details_Metallic-Keyboard_details_Roughness.png-2ac49f8c516efe96db0593bbd0a9c852.ctex"
+uid="uid://7ym2hjx77lk8"
+path.s3tc="res://.godot/imported/House Assets (2_Mouse_Metallic-Mouse_Roughness.png-aa8cf65fbfd7eb7cb69b2708a57a7ad8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "1bb8b26f112279fcb8561be6e7238116"
+"md5": "ff29cd7b7a0a9dd34f0b0e9ec66366da"
 }
 
 [deps]
 
-source_file="res://Assets/3d Models/House/House Assets_Keyboard_details_Metallic-Keyboard_details_Roughness.png"
-dest_files=["res://.godot/imported/House Assets_Keyboard_details_Metallic-Keyboard_details_Roughness.png-2ac49f8c516efe96db0593bbd0a9c852.ctex"]
+source_file="res://Assets/3d Models/House2.0/House Assets (2_Mouse_Metallic-Mouse_Roughness.png"
+dest_files=["res://.godot/imported/House Assets (2_Mouse_Metallic-Mouse_Roughness.png-aa8cf65fbfd7eb7cb69b2708a57a7ad8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
