@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dns15v0lh1kpd" path="res://main.gd" id="1_d7e5y"]
 [ext_resource type="PackedScene" uid="uid://d3k4whu0lmanx" path="res://Scenes/2D_Game.tscn" id="2_d7e5y"]
 [ext_resource type="PackedScene" uid="uid://x7nn17ei40oa" path="res://Scenes/3d_character.tscn" id="4_ykp4j"]
+[ext_resource type="PackedScene" uid="uid://cpq0gljh7scga" path="res://Assets/3d Models/House1.0/Game_House(1.0).glb" id="5_d7e5y"]
 [ext_resource type="PackedScene" uid="uid://neswvivs6ga5" path="res://Scenes/Camera Scenes/CameraUI.tscn" id="6_rbtn2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_metfq"]
@@ -34,11 +35,115 @@ size = Vector3(2.042633, 0.16741943, 1.2012329)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ct5bu"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7e5y"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_drbsq"]
+material = SubResource("StandardMaterial3D_d7e5y")
+size = Vector3(35.53351, 1, 40.78076)
+subdivide_width = 30
+subdivide_height = 30
+
 [node name="House" type="Node3D" unique_id=510869077]
 script = ExtResource("1_d7e5y")
 
+[node name="Game_House(1_0)" parent="." unique_id=1443319024 instance=ExtResource("5_d7e5y")]
+transform = Transform3D(1, -2.9802322e-08, 0, -2.9802322e-08, 0.99999994, 9.313226e-10, -3.7252903e-09, -9.313226e-10, 1, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Game_House(1_0)" unique_id=55272109]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, -5.4678664, 2.957476, 7.5874457)
+light_color = Color(1, 0.94133335, 0.78, 1)
+shadow_enabled = true
+omni_range = 5.735513
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Game_House(1_0)" unique_id=206881028]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, -4.0015755, 2.3889234, 10.86181)
+light_color = Color(1, 0.94133335, 0.78, 1)
+omni_range = 4.6935377
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="Game_House(1_0)" unique_id=1301970404]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 4.860232, 3.7406573, 8.594495)
+light_color = Color(1, 0.94133335, 0.78, 1)
+omni_range = 4.6935377
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="Game_House(1_0)" unique_id=866535622]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 8.900782, 3.7406578, 10.306085)
+light_color = Color(1, 0.94133335, 0.78, 1)
+omni_range = 4.6935377
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="Game_House(1_0)" unique_id=659497811]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 8.900782, 3.740658, 19.024105)
+light_color = Color(1, 0.94133335, 0.78, 1)
+omni_range = 4.6935377
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="Game_House(1_0)" unique_id=979776814]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 8.900782, 3.740658, 19.024105)
+light_color = Color(1, 0.94133335, 0.78, 1)
+omni_range = 4.6935377
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Game_House(1_0)" unique_id=565839100]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, -2.5645483, 2.7227845, -6.70533)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Game_House(1_0)" unique_id=1334816215]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 2.5607507, 2.7227845, -6.70533)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Game_House(1_0)" unique_id=1984369880]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, -8.162767, 2.7227845, 0.4752278)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Game_House(1_0)" unique_id=738886523]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, -5.6983676, 2.7227845, 15.281598)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Game_House(1_0)" unique_id=2042338209]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, -5.6983676, 2.7227845, 19.765701)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Game_House(1_0)" unique_id=35397042]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 17.631302, 2.7227852, 10.118314)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Game_House(1_0)" unique_id=1308406427]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 17.631302, 2.7227852, 14.839002)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="Game_House(1_0)" unique_id=540295786]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 12.665203, 3.865945, 27.804379)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D16" type="OmniLight3D" parent="Game_House(1_0)" unique_id=1954589134]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 0.7789575, 3.8659449, 27.804379)
+light_color = Color(0.9049653, 0.9594709, 0.931659, 1)
+light_size = 1.0
+omni_range = 6.7669683
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Game_House(1_0)" unique_id=1141015376]
+transform = Transform3D(1, 5.9604645e-08, 3.7252903e-09, 3.4694474e-18, 1.0000001, 3.330669e-16, 0, 0, 1, 5.17914, 3.306058, 22.10156)
+light_color = Color(1, 0.94133335, 0.78, 1)
+light_size = 2.93
+shadow_enabled = true
+shadow_bias = 0.939
+omni_range = 5.735513
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=94848333]
-transform = Transform3D(0.886652, 0.0354226, 0.461079, -0.46137, 2.89232e-05, 0.887208, 0.0314132, -0.999372, 0.0163693, 0, 0, 0)
+transform = Transform3D(0.1511621, -0.985376, 0.07864049, -0.9883696, -0.14932545, 0.028767645, -0.016603708, -0.082074426, -0.9964879, 0, 0, 0)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=935024353]
@@ -71,7 +176,7 @@ omni_attenuation = 0.505
 omni_shadow_mode = 0
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=1579373516]
-transform = Transform3D(-0.59, 8.90875e-08, -3.89414e-15, 0, -2.57897e-08, -0.59, -8.90875e-08, -0.59, 2.57897e-08, 0.123882525, 1.9323592, 5.71593)
+transform = Transform3D(-0.59, 8.908752e-08, -3.894139e-15, 0, -2.5789719e-08, -0.59, -8.908752e-08, -0.59, 2.5789719e-08, 0.123882525, 1.9323592, 5.71593)
 layers = 2
 mesh = SubResource("PlaneMesh_vy7fe")
 surface_material_override/0 = SubResource("StandardMaterial3D_g50xp")
@@ -84,10 +189,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -2.2276967e-19, 0, 1, -0.0018158257, -
 shape = SubResource("BoxShape3D_fp8kb")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Screen" unique_id=1977114603]
-transform = Transform3D(1.21998, 1.06431e-07, 9.97711e-08, -1.06431e-07, 0.0787278, 1.21743, 9.97709e-08, -1.21743, 0.0787278, 0.000570208, -0.342434, 0.0938408)
+transform = Transform3D(1, 8.7240096e-08, 8.17803e-08, -8.7239634e-08, 0.06453218, 0.9979156, 8.178074e-08, -0.9979156, 0.06453218, 0.00057020783, -0.28443336, 0.09384036)
 spot_range = 3.602
 spot_attenuation = 3.6
-spot_angle = 82.79
+spot_angle = 55.971497
+spot_angle_attenuation = 0.125
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Screen" unique_id=1147483387]
+transform = Transform3D(-1, -1.5989667e-07, -1.6901782e-07, 1.7898385e-07, -0.06453124, -0.9979157, 1.4865645e-07, -0.9979157, 0.06453124, 0.00057026744, 0.078214645, 0.09384036)
+spot_range = 3.602
+spot_attenuation = 3.6
+spot_angle = 89.99
 spot_angle_attenuation = 0.125
 
 [node name="3D Character" parent="." unique_id=676277988 instance=ExtResource("4_ykp4j")]
@@ -125,3 +237,7 @@ render_target_update_mode = 4
 cull_mask = 1
 
 [node name="CameraUI" parent="CameraMonitor/SecurityViewport" unique_id=126193551 instance=ExtResource("6_rbtn2")]
+
+[node name="Roof" type="MeshInstance3D" parent="." unique_id=1044434009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25317574, 4.393241, 13.273953)
+mesh = SubResource("BoxMesh_drbsq")

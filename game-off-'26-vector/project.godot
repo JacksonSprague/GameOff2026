@@ -15,6 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Game Off '26"
+run/main_scene="uid://b3fmdkrs7txiu"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://BadIdeas/Idea 1/icon.svg"
 
@@ -102,3 +103,4 @@ toggle_cameras={
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+anti_aliasing/quality/use_debanding=true
