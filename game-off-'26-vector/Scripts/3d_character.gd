@@ -1,23 +1,34 @@
-extends CharacterBody3D
 
+extends CharacterBody3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		velocity.x = 0
+		velocity.z = 0
+		move_and_slide()
+		return
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
 	if Input.is_action_just_pressed("Jump3D") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("Left3D", "Right3D", "Forward3D", "Back3D")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var input_dir := Input.get_vector(
+		"Left3D",
+		"Right3D",
+		"Forward3D",
+        "Back3D"
+	)
+
+	var direction := (transform.basis * Vector3(
+		input_dir.x, 0, input_dir.y
+	)).normalized()
+
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED

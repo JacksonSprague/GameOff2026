@@ -81,3 +81,4 @@ frame_progress = 0.055117913
 
 [node name="CameraEffects" parent="." unique_id=582970911 instance=ExtResource("6_dnsuv")]
 layout_mode = 0
+mouse_filter = 1
