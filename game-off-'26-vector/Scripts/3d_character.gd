@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 		move_and_slide()
 		return
-
+#1
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
