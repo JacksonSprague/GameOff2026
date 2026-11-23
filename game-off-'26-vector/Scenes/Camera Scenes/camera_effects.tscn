@@ -2,13 +2,18 @@
 
 [ext_resource type="Shader" uid="uid://d0rkt35wphtje" path="res://Shaders/Scanlines.gdshader" id="1_mmjr0"]
 [ext_resource type="Shader" uid="uid://fochxmitsmd2" path="res://Shaders/Flicker.gdshader" id="2_h4c66"]
+[ext_resource type="Shader" uid="uid://byy2tbjtlhqbi" path="res://Scenes/Camera Scenes/Noise.gdshader" id="2_rr51g"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_taomt"]
 shader = ExtResource("1_mmjr0")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4gvi"]
+shader = ExtResource("2_rr51g")
+shader_parameter/noise_strength = 0.34000001615
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6m03c"]
 shader = ExtResource("2_h4c66")
-shader_parameter/flicker_strength = 0.0250000011875
+shader_parameter/flicker_strength = 0.1350000064125
 shader_parameter/flicker_speed = 4.4950001660125
 
 [node name="CameraEffects" type="Control" unique_id=582970911]
@@ -31,7 +36,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Noise" type="ColorRect" parent="." unique_id=2013360808]
-material = SubResource("ShaderMaterial_6m03c")
+material = SubResource("ShaderMaterial_s4gvi")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

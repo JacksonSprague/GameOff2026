@@ -67,8 +67,8 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 stream = ExtResource("3_xa5hc")
+speed_scale = 4.0
 expand = true
-loop = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1278650546]
 texture_filter = 1

@@ -8,6 +8,7 @@ extends Node3D
 @onready var feed_camera: Camera3D = $CameraMonitor/SecurityViewport/Camera3D
 
 @onready var camera_ui: Control = $CameraMonitor/SecurityViewport/CameraUI
+@onready var static_transition: VideoStreamPlayer = $CameraMonitor/SecurityViewport/CameraUI/StaticTransition
 
 @onready var camera1: TextureButton = $CameraMonitor/SecurityViewport/CameraUI/Camera1
 @onready var camera2: TextureButton = $CameraMonitor/SecurityViewport/CameraUI/Camera2
@@ -48,6 +49,12 @@ func _ready() -> void:
 	create_camera_indicator()
 
 	camera_ui.visible = false
+	static_transition.visible = false
+	static_transition.expand = true
+	static_transition.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	static_transition.z_index = 100
+
+	static_transition.finished.connect(_on_static_finished)
 
 	update_feed_camera()
 	update_camera_indicator()
@@ -56,7 +63,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.keycode == KEY_TAB and event.pressed and not event.echo:
 			if monitor_open:
@@ -67,7 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-	if monitor_open and event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and monitor_open:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			scroll_camera(-1)
 			get_viewport().set_input_as_handled()
@@ -90,26 +97,26 @@ func create_camera_indicator() -> void:
 
 
 func update_camera_indicator() -> void:
-	var text = "CAMERAS\n\n"
+	var indicator_text = "CAMERAS\n\n"
 
 	for i in range(camera_names.size()):
 		if i == current_camera_index:
-			text += "> " + camera_names[i] + "\n"
+			indicator_text += "> " + camera_names[i] + "\n"
 		else:
-			text += "  " + camera_names[i] + "\n"
+			indicator_text += "  " + camera_names[i] + "\n"
 
-	camera_indicator.text = text
+	camera_indicator.text = indicator_text
 
 
 func scroll_camera(direction: int) -> void:
-	current_camera_index += direction
+	var next_index = current_camera_index + direction
 
-	if current_camera_index >= security_cameras.size():
-		current_camera_index = 0
-	elif current_camera_index < 0:
-		current_camera_index = security_cameras.size() - 1
+	if next_index >= security_cameras.size():
+		next_index = 0
+	elif next_index < 0:
+		next_index = security_cameras.size() - 1
 
-	switch_camera(current_camera_index)
+	switch_camera(next_index)
 
 
 func open_monitor() -> void:
@@ -126,6 +133,9 @@ func open_monitor() -> void:
 func close_monitor() -> void:
 	monitor_open = false
 	camera_ui.visible = false
+
+	static_transition.stop()
+	static_transition.visible = false
 
 	show_2d_game()
 
@@ -145,10 +155,24 @@ func switch_camera(index: int) -> void:
 	if index < 0 or index >= security_cameras.size():
 		return
 
+	if index == current_camera_index:
+		return
+
 	current_camera_index = index
 
-	update_feed_camera()
 	update_camera_indicator()
+	update_feed_camera()
+
+	print("Switched to: ", camera_names[current_camera_index])
+
+	if monitor_open:
+		static_transition.visible = true
+		static_transition.stop()
+		static_transition.play()
+
+
+func _on_static_finished() -> void:
+	static_transition.visible = false
 
 
 func show_2d_game() -> void:
