@@ -1,6 +1,9 @@
 
 extends Node3D
 
+@export var normal_indicator_scale := Vector2(1.0, 1.0)
+@export var selected_indicator_scale := Vector2(1.4, 1.4)
+
 @onready var screen: MeshInstance3D = $Screen
 
 @onready var game_viewport: SubViewport = $CameraMonitor/GameViewport
@@ -9,6 +12,10 @@ extends Node3D
 
 @onready var camera_ui: Control = $CameraMonitor/SecurityViewport/CameraUI
 @onready var static_transition: VideoStreamPlayer = $CameraMonitor/SecurityViewport/CameraUI/StaticTransition
+
+@onready var living_room_indicator: AnimatedSprite2D = $CameraMonitor/SecurityViewport/CameraUI/LivingRoomIndicator
+@onready var kitchen_indicator: AnimatedSprite2D = $CameraMonitor/SecurityViewport/CameraUI/KitchenIndicator
+@onready var hallway_indicator: AnimatedSprite2D = $CameraMonitor/SecurityViewport/CameraUI/HallwayIndicator
 
 @onready var camera1: TextureButton = $CameraMonitor/SecurityViewport/CameraUI/Camera1
 @onready var camera2: TextureButton = $CameraMonitor/SecurityViewport/CameraUI/Camera2
@@ -19,17 +26,15 @@ extends Node3D
 	$SecurityCameras/HallwayCamera
 ]
 
-var camera_names: Array[String] = [
-	"LIVING ROOM",
-	"KITCHEN",
-	"HALLWAY"
-]
+var camera_indicators: Array[AnimatedSprite2D] = []
 
 var current_camera_index := 0
 var monitor_open := false
 
 var screen_material: StandardMaterial3D
-var camera_indicator: Label
+
+
+
 
 
 func _ready() -> void:
@@ -46,7 +51,14 @@ func _ready() -> void:
 	camera1.pressed.connect(func(): switch_camera(0))
 	camera2.pressed.connect(func(): switch_camera(1))
 
-	create_camera_indicator()
+	camera_indicators = [
+		living_room_indicator,
+		kitchen_indicator,
+		hallway_indicator
+	]
+
+	for indicator in camera_indicators:
+		indicator.play("default")
 
 	camera_ui.visible = false
 	static_transition.visible = false
@@ -57,7 +69,7 @@ func _ready() -> void:
 	static_transition.finished.connect(_on_static_finished)
 
 	update_feed_camera()
-	update_camera_indicator()
+	update_camera_indicators()
 	show_2d_game()
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -84,28 +96,12 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
-func create_camera_indicator() -> void:
-	camera_indicator = Label.new()
-	camera_indicator.name = "CameraIndicator"
-	camera_indicator.position = Vector2(45, 400)
-	camera_indicator.size = Vector2(330, 240)
-	camera_indicator.add_theme_font_size_override("font_size", 30)
-	camera_indicator.add_theme_color_override("font_color", Color.WHITE)
-	camera_indicator.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	camera_ui.add_child(camera_indicator)
-
-
-func update_camera_indicator() -> void:
-	var indicator_text = "CAMERAS\n\n"
-
-	for i in range(camera_names.size()):
+func update_camera_indicators() -> void:
+	for i in range(camera_indicators.size()):
 		if i == current_camera_index:
-			indicator_text += "> " + camera_names[i] + "\n"
+			camera_indicators[i].scale = selected_indicator_scale
 		else:
-			indicator_text += "  " + camera_names[i] + "\n"
-
-	camera_indicator.text = indicator_text
+			camera_indicators[i].scale = normal_indicator_scale
 
 
 func scroll_camera(direction: int) -> void:
@@ -124,7 +120,7 @@ func open_monitor() -> void:
 	camera_ui.visible = true
 
 	update_feed_camera()
-	update_camera_indicator()
+	update_camera_indicators()
 	show_security_camera()
 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -160,10 +156,8 @@ func switch_camera(index: int) -> void:
 
 	current_camera_index = index
 
-	update_camera_indicator()
+	update_camera_indicators()
 	update_feed_camera()
-
-	print("Switched to: ", camera_names[current_camera_index])
 
 	if monitor_open:
 		static_transition.visible = true

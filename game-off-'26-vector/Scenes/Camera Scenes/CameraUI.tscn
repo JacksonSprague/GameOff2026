@@ -6,9 +6,26 @@
 [ext_resource type="VideoStream" uid="uid://c02c0gwf7sdvi" path="res://Assets/CameraStuff/Untitled design.ogv" id="3_xa5hc"]
 [ext_resource type="Texture2D" uid="uid://3lvcsghcegka" path="res://Assets/CameraStuff/Border2.png" id="4_xa5hc"]
 [ext_resource type="PackedScene" uid="uid://bsmj4wu6snjlt" path="res://Scenes/Camera Scenes/camera_effects.tscn" id="6_dnsuv"]
+[ext_resource type="Texture2D" uid="uid://drpo6bcgqe0k3" path="res://Assets/CameraStuff/LivingRoom.png" id="7_4ougi"]
+[ext_resource type="Texture2D" uid="uid://etxbpoygmki7" path="res://Assets/CameraStuff/2LivingRoom.png" id="8_dcrwg"]
+[ext_resource type="Texture2D" uid="uid://bbc8v6crcruew" path="res://Assets/CameraStuff/kitcehn.png" id="9_mhvw2"]
+[ext_resource type="Texture2D" uid="uid://ci70ts5vr3g31" path="res://Assets/CameraStuff/2kitchen.png" id="10_l32vo"]
+[ext_resource type="Texture2D" uid="uid://dsmlxhuplxtap" path="res://Assets/CameraStuff/hallway.png" id="11_wveaf"]
+[ext_resource type="Texture2D" uid="uid://duas1n51xkoe3" path="res://Assets/CameraStuff/2hallway.png" id="12_fvydq"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eb3w3"]
 load_path = "res://.godot/imported/Cam1.png-39fb20b93290c8713a768b14086845e8.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kemn4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ao8ya")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_taomt"]
 animations = [{
@@ -18,6 +35,48 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_xa5hc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fp8kb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_4ougi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_dcrwg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1bvlg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_mhvw2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l32vo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u045e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_wveaf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fvydq")
 }],
 "loop": 1,
 "name": &"default",
@@ -56,11 +115,11 @@ scale = Vector2(0.25, 0.25)
 offset_transform_scale = Vector2(0.34, 0.34)
 texture_normal = ExtResource("1_ao8ya")
 
-[node name="Map" type="Sprite2D" parent="." unique_id=1476113989]
+[node name="Map" type="AnimatedSprite2D" parent="." unique_id=1741166919]
 texture_filter = 1
 position = Vector2(1508, 735)
 scale = Vector2(0.39047617, 0.40011638)
-texture = ExtResource("2_ao8ya")
+sprite_frames = SubResource("SpriteFrames_kemn4")
 
 [node name="StaticTransition" type="VideoStreamPlayer" parent="." unique_id=19340713]
 layout_mode = 0
@@ -70,7 +129,7 @@ stream = ExtResource("3_xa5hc")
 speed_scale = 4.0
 expand = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1278650546]
+[node name="Border" type="AnimatedSprite2D" parent="." unique_id=1278650546]
 texture_filter = 1
 position = Vector2(976, 546.5)
 scale = Vector2(0.69907737, 0.5903805)
@@ -82,3 +141,24 @@ frame_progress = 0.055117913
 [node name="CameraEffects" parent="." unique_id=582970911 instance=ExtResource("6_dnsuv")]
 layout_mode = 0
 mouse_filter = 1
+
+[node name="LivingRoomIndicator" type="AnimatedSprite2D" parent="." unique_id=1843706969]
+position = Vector2(448.99997, 453.41)
+scale = Vector2(0.29, 0.29)
+sprite_frames = SubResource("SpriteFrames_fp8kb")
+autoplay = "default"
+frame_progress = 0.94290334
+
+[node name="KitchenIndicator" type="AnimatedSprite2D" parent="." unique_id=216549349]
+position = Vector2(387.615, 555.82)
+scale = Vector2(0.29, 0.29)
+sprite_frames = SubResource("SpriteFrames_1bvlg")
+autoplay = "default"
+frame_progress = 0.6674536
+
+[node name="HallwayIndicator" type="AnimatedSprite2D" parent="." unique_id=632517241]
+position = Vector2(435.99997, 663.41)
+scale = Vector2(0.29, 0.29)
+sprite_frames = SubResource("SpriteFrames_u045e")
+autoplay = "default"
+frame_progress = 0.8772459
