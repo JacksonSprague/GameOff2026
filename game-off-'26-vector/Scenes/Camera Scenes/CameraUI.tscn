@@ -143,7 +143,7 @@ layout_mode = 0
 mouse_filter = 1
 
 [node name="LivingRoomIndicator" type="AnimatedSprite2D" parent="." unique_id=1843706969]
-position = Vector2(448.99997, 453.41)
+position = Vector2(490, 448.99997)
 scale = Vector2(0.29, 0.29)
 sprite_frames = SubResource("SpriteFrames_fp8kb")
 autoplay = "default"
@@ -157,7 +157,7 @@ autoplay = "default"
 frame_progress = 0.6674536
 
 [node name="HallwayIndicator" type="AnimatedSprite2D" parent="." unique_id=632517241]
-position = Vector2(435.99997, 663.41)
+position = Vector2(432.99997, 706)
 scale = Vector2(0.29, 0.29)
 sprite_frames = SubResource("SpriteFrames_u045e")
 autoplay = "default"

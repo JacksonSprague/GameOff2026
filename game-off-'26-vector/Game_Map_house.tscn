@@ -45,6 +45,8 @@ subdivide_height = 30
 
 [node name="House" type="Node3D" unique_id=510869077]
 script = ExtResource("1_d7e5y")
+normal_indicator_scale = Vector2(0.5, 1)
+selected_indicator_scale = Vector2(0.7, 0.7)
 
 [node name="Game_House(1_0)" parent="." unique_id=1443319024 instance=ExtResource("5_d7e5y")]
 transform = Transform3D(1, -2.9802322e-08, 0, -2.9802322e-08, 0.99999994, 9.313226e-10, -3.7252903e-09, -9.313226e-10, 1, 0, 0, 0)
