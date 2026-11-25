@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cxt7qrlsgddh5"]
+
+[ext_resource type="Script" uid="uid://ctt2pl07q4k8k" path="res://Scenes/main_menu_2d.gd" id="1_21ktx"]
+[ext_resource type="Texture2D" uid="uid://dq41r2ph4kblc" path="res://Assets/2D assets/Background/FantasyField-BgStatic-HD.png" id="1_jbyap"]
+
+[sub_resource type="SystemFont" id="SystemFont_1bvlg"]
+
+[sub_resource type="Theme" id="Theme_fp8kb"]
+default_font = SubResource("SystemFont_1bvlg")
+default_font_size = 75
+
+[sub_resource type="LabelSettings" id="LabelSettings_d7e5y"]
+font_size = 82
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.9098039)
+
+[node name="MainMenu2D" type="Node2D" unique_id=1140625555]
+script = ExtResource("1_21ktx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=916286082]
+texture = ExtResource("1_jbyap")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2080911082]
+
+[node name="Button" type="Button" parent="." unique_id=1099491259]
+offset_left = -370.0
+offset_top = 40.0
+offset_right = 370.0
+offset_bottom = 151.0
+theme = SubResource("Theme_fp8kb")
+text = "Press: ENTER to Play"
+
+[node name="Label" type="Label" parent="." unique_id=634881367]
+offset_left = -498.0
+offset_top = -365.0
+offset_right = 498.0
+offset_bottom = -252.0
+text = "Jimothee's Big Adventure"
+label_settings = SubResource("LabelSettings_d7e5y")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

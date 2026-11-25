@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3fmdkrs7txiu"]
 
 [ext_resource type="Script" uid="uid://dns15v0lh1kpd" path="res://main.gd" id="1_d7e5y"]
-[ext_resource type="PackedScene" uid="uid://d3k4whu0lmanx" path="res://Scenes/2D_Game.tscn" id="2_d7e5y"]
+[ext_resource type="PackedScene" uid="uid://cxt7qrlsgddh5" path="res://Scenes/main_menu_2d.tscn" id="4_d7e5y"]
 [ext_resource type="PackedScene" uid="uid://x7nn17ei40oa" path="res://Scenes/3d_character.tscn" id="4_ykp4j"]
 [ext_resource type="PackedScene" uid="uid://cpq0gljh7scga" path="res://Assets/3d Models/House1.0/Game_House(1.0).glb" id="5_d7e5y"]
 [ext_resource type="PackedScene" uid="uid://neswvivs6ga5" path="res://Scenes/Camera Scenes/CameraUI.tscn" id="6_rbtn2"]
@@ -45,8 +45,6 @@ subdivide_height = 30
 
 [node name="House" type="Node3D" unique_id=510869077]
 script = ExtResource("1_d7e5y")
-normal_indicator_scale = Vector2(0.5, 0.5)
-selected_indicator_scale = Vector2(0.6, 0.6)
 
 [node name="Game_House(1_0)" parent="." unique_id=1443319024 instance=ExtResource("5_d7e5y")]
 transform = Transform3D(1, -2.9802322e-08, 0, -2.9802322e-08, 0.99999994, 9.313226e-10, -3.7252903e-09, -9.313226e-10, 1, 0, 0, 0)
@@ -230,7 +228,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="2D Game" parent="CameraMonitor/GameViewport" unique_id=1091040202 instance=ExtResource("2_d7e5y")]
+[node name="MainMenu2D" parent="CameraMonitor/GameViewport" unique_id=1140625555 instance=ExtResource("4_d7e5y")]
 
 [node name="SecurityViewport" type="SubViewport" parent="CameraMonitor" unique_id=1853119528]
 render_target_update_mode = 4

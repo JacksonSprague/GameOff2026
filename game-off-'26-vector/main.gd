@@ -75,6 +75,8 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.keycode == KEY_TAB and event.pressed and not event.echo:
@@ -94,6 +96,10 @@ func _input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			scroll_camera(1)
 			get_viewport().set_input_as_handled()
+	
+
+	if event.is_action_pressed("ui_accept"):
+		$CameraMonitor/GameViewport/MainMenu2D._on_enter_pressed()
 
 
 func update_camera_indicators() -> void:
