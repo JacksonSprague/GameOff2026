@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://brjj4c2h41dqb"]
+
+[ext_resource type="Script" uid="uid://0mjku2pfjq0w" path="res://jimothee.gd" id="1_vvv17"]
+[ext_resource type="Texture2D" uid="uid://ltmkj5n7l7x3" path="res://Screenshot 2026-09-04 182218.png" id="2_4v5sv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fp8kb"]
+
+[node name="Jimothee" type="CharacterBody2D" unique_id=1817109845]
+script = ExtResource("1_vvv17")
+maximum_leap_horizontal = 900.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1654004115]
+position = Vector2(-1.0000001, 0.5)
+scale = Vector2(0.023029229, 0.049050633)
+texture = ExtResource("2_4v5sv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=646388466]
+shape = SubResource("CapsuleShape2D_fp8kb")

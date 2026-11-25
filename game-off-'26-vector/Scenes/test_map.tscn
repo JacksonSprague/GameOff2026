@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://s641g75nnbht"]
+
+[ext_resource type="PackedScene" uid="uid://brjj4c2h41dqb" path="res://Scenes/jimothee.tscn" id="1_phepx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fp8kb"]
+size = Vector2(1918, 406.5)
+
+[node name="Test Map" type="Node2D" unique_id=58907154]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2087369977]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1761946295]
+position = Vector2(959, 877.75)
+shape = SubResource("RectangleShape2D_fp8kb")
+
+[node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("1_phepx")]
+position = Vector2(732, 542)
+scale = Vector2(7.575, 7.575)
+maximum_leap_horizontal = 900.0
+maximum_leap_vertical = 450.0
+maximum_shake = 5.0
+
+[node name="Camera2D" type="Camera2D" parent="Jimothee" unique_id=641660306]
+position = Vector2(30.099007, 0.6600647)
+scale = Vector2(0.1320132, 0.1320132)
