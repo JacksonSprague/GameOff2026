@@ -121,10 +121,11 @@ radius = 46.518814
 
 [node name="Hedgehog" type="CharacterBody2D" unique_id=1831334644]
 script = ExtResource("1_r02j8")
-attack_cooldown = 5.0
+attack_cooldown = 3.0
 spike_scene = ExtResource("2_s2k2w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=60478657]
+texture_filter = 1
 position = Vector2(2, -11.999998)
 scale = Vector2(1.16, 1.16)
 sprite_frames = SubResource("SpriteFrames_fp8kb")
@@ -146,7 +147,11 @@ target_position = Vector2(25, 0)
 
 [node name="EdgeRay" type="RayCast2D" parent="." unique_id=1567177781]
 position = Vector2(14, 0)
-target_position = Vector2(0, 35)
+target_position = Vector2(0, 19)
+
+[node name="EdgeRay2" type="RayCast2D" parent="." unique_id=187285965]
+position = Vector2(-11, 0)
+target_position = Vector2(0, 19)
 
 [node name="SpikeSpawn" type="Marker2D" parent="." unique_id=1773157739]
 position = Vector2(12, 0)

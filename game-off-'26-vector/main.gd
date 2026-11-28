@@ -4,6 +4,9 @@ extends Node3D
 @export var normal_indicator_scale := Vector2(1.0, 1.0)
 @export var selected_indicator_scale := Vector2(1.4, 1.4)
 
+@export_group("Screen Transition")
+@export var slide_duration: float = 0.4
+
 @onready var screen: MeshInstance3D = $Screen
 
 @onready var game_viewport: SubViewport = $CameraMonitor/GameViewport
@@ -28,13 +31,13 @@ extends Node3D
 
 var camera_indicators: Array[AnimatedSprite2D] = []
 
-var current_camera_index := 0
-var monitor_open := false
+var current_camera_index: int = 0
+var monitor_open: bool = false
+var game_started: bool = false
+var transitioning: bool = false
 
-var screen_material: StandardMaterial3D
-
-
-
+var screen_material: ShaderMaterial
+var current_screen_texture: Texture2D
 
 
 func _ready() -> void:
@@ -45,8 +48,29 @@ func _ready() -> void:
 	security_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.world_3d = get_viewport().world_3d
 
-	screen_material = StandardMaterial3D.new()
-	screen_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var transition_shader := load(
+        "res://monitor_transition.gdshader"
+	) as Shader
+
+	if transition_shader == null:
+		push_error("Could not load monitor_transition.gdshader!")
+		return
+
+	screen_material = ShaderMaterial.new()
+	screen_material.shader = transition_shader
+
+	screen.set_surface_override_material(0, screen_material)
+
+	current_screen_texture = game_viewport.get_texture()
+
+	screen_material.set_shader_parameter(
+		"old_screen", current_screen_texture
+	)
+	screen_material.set_shader_parameter(
+		"new_screen", current_screen_texture
+	)
+	screen_material.set_shader_parameter("progress", 1.0)
+	screen_material.set_shader_parameter("direction", 1.0)
 
 	camera1.pressed.connect(func(): switch_camera(0))
 	camera2.pressed.connect(func(): switch_camera(1))
@@ -61,23 +85,26 @@ func _ready() -> void:
 		indicator.play("default")
 
 	camera_ui.visible = false
+
 	static_transition.visible = false
 	static_transition.expand = true
-	static_transition.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	static_transition.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
 	static_transition.z_index = 100
 
 	static_transition.finished.connect(_on_static_finished)
 
 	update_feed_camera()
 	update_camera_indicators()
-	show_2d_game()
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-
-
 func _input(event: InputEvent) -> void:
+	if transitioning:
+		return
+
 	if event is InputEventKey:
 		if event.keycode == KEY_TAB and event.pressed and not event.echo:
 			if monitor_open:
@@ -96,10 +123,16 @@ func _input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			scroll_camera(1)
 			get_viewport().set_input_as_handled()
-	
 
 	if event.is_action_pressed("ui_accept"):
-		$CameraMonitor/GameViewport/MainMenu2D._on_enter_pressed()
+		if not game_started:
+			var main_menu = game_viewport.get_node_or_null("MainMenu2D")
+
+			if main_menu != null:
+				game_started = true
+				main_menu._on_enter_pressed()
+
+			get_viewport().set_input_as_handled()
 
 
 func update_camera_indicators() -> void:
@@ -122,24 +155,40 @@ func scroll_camera(direction: int) -> void:
 
 
 func open_monitor() -> void:
+	if transitioning:
+		return
+
 	monitor_open = true
 	camera_ui.visible = true
 
 	update_feed_camera()
 	update_camera_indicators()
-	show_security_camera()
+
+	await slide_to(
+		security_viewport.get_texture(),
+		1.0
+	)
 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func close_monitor() -> void:
+	if transitioning:
+		return
+
 	monitor_open = false
-	camera_ui.visible = false
 
 	static_transition.stop()
 	static_transition.visible = false
 
-	show_2d_game()
+	# Keep the camera UI visible during the slide.
+	await slide_to(
+		game_viewport.get_texture(),
+		-1.0
+	)
+
+	# Hide the UI only after the transition finishes.
+	camera_ui.visible = false
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -171,18 +220,69 @@ func switch_camera(index: int) -> void:
 		static_transition.play()
 
 
+func slide_to(new_texture: Texture2D, direction: float) -> void:
+	if transitioning:
+		return
+
+	transitioning = true
+
+	screen_material.set_shader_parameter(
+		"old_screen",
+		current_screen_texture
+	)
+
+	screen_material.set_shader_parameter(
+		"new_screen",
+		new_texture
+	)
+
+	screen_material.set_shader_parameter(
+		"direction",
+		direction
+	)
+
+	screen_material.set_shader_parameter(
+		"progress",
+		0.0
+	)
+
+	var tween := create_tween()
+
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_IN_OUT)
+
+	tween.tween_method(
+		func(value: float):
+			screen_material.set_shader_parameter(
+				"progress",
+				value
+			),
+		0.0,
+		1.0,
+		slide_duration
+	)
+
+	await tween.finished
+
+	current_screen_texture = new_texture
+
+	screen_material.set_shader_parameter(
+		"old_screen",
+		current_screen_texture
+	)
+
+	screen_material.set_shader_parameter(
+		"new_screen",
+		current_screen_texture
+	)
+
+	screen_material.set_shader_parameter(
+		"progress",
+		1.0
+	)
+
+	transitioning = false
+
+
 func _on_static_finished() -> void:
 	static_transition.visible = false
-
-
-func show_2d_game() -> void:
-	screen_material.albedo_texture = game_viewport.get_texture()
-	screen.set_surface_override_material(0, screen_material)
-
-
-func show_security_camera() -> void:
-	update_feed_camera()
-	feed_camera.make_current()
-
-	screen_material.albedo_texture = security_viewport.get_texture()
-	screen.set_surface_override_material(0, screen_material)

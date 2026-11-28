@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://xgg7boefdiu7" path="res://Assets/2D assets/Jimothee/jimothy idle.png" id="2_iuq6n"]
 [ext_resource type="Texture2D" uid="uid://bj0oryx1ga6cc" path="res://Assets/2D assets/Jimothee/Jimothy-Run-Sheet.png" id="3_iuq6n"]
 [ext_resource type="Script" uid="uid://dkomagx13tays" path="res://Scenes/health.gd" id="5_m1hlb"]
+[ext_resource type="FontFile" uid="uid://prxlrbucj8xa" path="res://Fonts/PressStart2P-Regular.ttf" id="6_oi3e7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rdaon"]
 atlas = ExtResource("2_iuq6n")
@@ -115,6 +116,7 @@ script = ExtResource("1_vvv17")
 maximum_leap_vertical = 10000.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1740718067]
+texture_filter = 1
 scale = Vector2(2.28, 2.28)
 sprite_frames = SubResource("SpriteFrames_fp8kb")
 animation = &"Idle"
@@ -125,3 +127,6 @@ shape = SubResource("CapsuleShape2D_fp8kb")
 
 [node name="Health" type="Node2D" parent="." unique_id=110870735]
 script = ExtResource("5_m1hlb")
+pixel_font = ExtResource("6_oi3e7")
+game_over_font_size = 64
+restart_font_size = 24

@@ -294,5 +294,5 @@ scale = Vector2(5.7328353, 1)
 texture = ExtResource("11_af3po")
 
 [node name="Hedgehog" parent="." unique_id=1831334644 instance=ExtResource("12_uy8f0")]
-position = Vector2(839, 487.00003)
+position = Vector2(846.00006, 501.00003)
 scale = Vector2(1.565, 1.565)
