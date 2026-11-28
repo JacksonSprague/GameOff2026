@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cbwiflniusfro" path="res://Assets/2D assets/Enemies/Hedgehog Sprite Sheet.png" id="1_6iaji"]
 [ext_resource type="Script" uid="uid://dcj3sbpff57xc" path="res://Scenes/Enemies/hedgehog.gd" id="1_r02j8"]
+[ext_resource type="PackedScene" uid="uid://dpwcwbcwl5mg1" path="res://Scenes/spike.tscn" id="2_s2k2w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r02j8"]
 atlas = ExtResource("1_6iaji")
@@ -70,7 +71,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1vnrn")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"Attack",
 "speed": 5.0
 }, {
@@ -113,36 +114,43 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fp8kb"]
-radius = 5.0990195
+radius = 2.3026316
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1bvlg"]
-radius = 150.65192
+radius = 46.518814
 
 [node name="Hedgehog" type="CharacterBody2D" unique_id=1831334644]
 script = ExtResource("1_r02j8")
-walk_speed = 5.0
+attack_cooldown = 5.0
+spike_scene = ExtResource("2_s2k2w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=60478657]
+position = Vector2(2, -11.999998)
+scale = Vector2(1.16, 1.16)
 sprite_frames = SubResource("SpriteFrames_fp8kb")
 animation = &"Attack"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521404193]
-position = Vector2(-1, 11)
+scale = Vector2(3.04, 3.04)
 shape = SubResource("CircleShape2D_fp8kb")
-
-[node name="WallRay" type="RayCast2D" parent="." unique_id=1158851899]
-target_position = Vector2(18, 0)
-
-[node name="GroundRay" type="RayCast2D" parent="." unique_id=1455396295]
-position = Vector2(12, 8)
-target_position = Vector2(0, 30)
-collision_mask = 2
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=2123755263]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1244803977]
+position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_1bvlg")
 
+[node name="WallRay" type="RayCast2D" parent="." unique_id=1407325221]
+target_position = Vector2(25, 0)
+
+[node name="EdgeRay" type="RayCast2D" parent="." unique_id=1567177781]
+position = Vector2(14, 0)
+target_position = Vector2(0, 35)
+
+[node name="SpikeSpawn" type="Marker2D" parent="." unique_id=1773157739]
+position = Vector2(12, 0)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

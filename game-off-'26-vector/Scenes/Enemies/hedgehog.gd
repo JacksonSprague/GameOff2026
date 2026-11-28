@@ -2,114 +2,141 @@
 extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var detection_area: Area2D = $DetectionArea
 @onready var wall_ray: RayCast2D = $WallRay
-@onready var ground_ray: RayCast2D = $GroundRay
+@onready var edge_ray: RayCast2D = $EdgeRay
+@onready var spike_spawn: Marker2D = $SpikeSpawn
 
 @export_group("Movement")
-@export var walk_speed: float = 45.0
-@export var patrol_direction: float = 1.0
+@export var move_speed: float = 45.0
 
 @export_group("Attack")
-@export var attack_speed: float = 130.0
-@export var detection_range: float = 120.0
-@export var attack_duration: float = 0.8
+@export var attack_cooldown: float = 2.0
 
-var player: CharacterBody2D
-var direction: float = 1.0
-var is_attacking: bool = false
-var attack_timer: float = 0.0
+@export_group("Spikes")
+@export var spike_scene: PackedScene
+@export var spike_count: int = 3
+@export var spike_spread: float = 25.0
+
+var player_detected: bool = false
+var direction: int = 1
+var attacking: bool = false
+var can_attack: bool = true
 
 
 func _ready() -> void:
-	direction = signf(patrol_direction)
+	sprite.animation_finished.connect(_on_animation_finished)
 
-	if direction == 0.0:
-		direction = 1.0
 
-	wall_ray.enabled = true
-	ground_ray.enabled = true
+func _physics_process(_delta: float) -> void:
+	check_for_player()
+	check_for_obstacles()
 
-	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if player_detected:
+		velocity.x = 0
 
-	if player == null:
-		print("HEDGEHOG: Could not find player group!")
+		if can_attack and not attacking:
+			attack()
 	else:
-		print("HEDGEHOG: Found Jimothee!")
-
-	update_facing()
-	sprite.play("Walk")
-
-
-func _physics_process(delta: float) -> void:
-	if not is_instance_valid(player):
-		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
-
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	if player != null and not is_attacking:
-		var distance: float = global_position.distance_to(player.global_position)
-
-		if distance <= detection_range:
-			print("HEDGEHOG: Player detected!")
-			start_attack()
-
-	if is_attacking:
-		handle_attack(delta)
-	else:
-		handle_patrol()
+		velocity.x = direction * move_speed
 
 	move_and_slide()
+	update_animation()
 
 
-func handle_patrol() -> void:
+func check_for_player() -> void:
+	player_detected = false
+
+	for body in detection_area.get_overlapping_bodies():
+		if body.name == "Jimothee":
+			player_detected = true
+			break
+
+
+func check_for_obstacles() -> void:
+	wall_ray.target_position.x = 25 * direction
+	edge_ray.position.x = 12 * direction
+
 	wall_ray.force_raycast_update()
-	ground_ray.force_raycast_update()
+	edge_ray.force_raycast_update()
 
-	if wall_ray.is_colliding():
-		print("HEDGEHOG: Wall detected!")
-		direction *= -1.0
-		update_facing()
-	elif not ground_ray.is_colliding():
-		print("HEDGEHOG: Edge detected!")
-		direction *= -1.0
-		update_facing()
-
-	velocity.x = direction * walk_speed
-
-	if sprite.animation != "Walk":
-		sprite.play("Walk")
+	if wall_ray.is_colliding() or not edge_ray.is_colliding():
+		direction *= -1
+		update_ray_positions()
 
 
-func start_attack() -> void:
-	if not is_instance_valid(player):
+func update_ray_positions() -> void:
+	wall_ray.target_position.x = 25 * direction
+	edge_ray.position.x = 12 * direction
+
+
+func attack() -> void:
+	attacking = true
+	can_attack = false
+
+	sprite.play("Attack")
+	shoot_spikes()
+
+
+func shoot_spikes() -> void:
+	if spike_scene == null:
+		print("ERROR: Spike Scene is not assigned!")
 		return
 
-	is_attacking = true
-	attack_timer = attack_duration
+	var target = get_tree().current_scene.find_child("Jimothee", true, false)
 
-	direction = signf(player.global_position.x - global_position.x)
+	if target == null:
+		print("ERROR: Jimothee could not be found!")
+		return
 
-	if direction == 0.0:
-		direction = 1.0
+	var base_direction = (
+		target.global_position - spike_spawn.global_position
+	).normalized()
 
-	update_facing()
-	sprite.play("Attack")
+	for i in range(spike_count):
+		var spike = spike_scene.instantiate()
 
-	print("HEDGEHOG: Attack animation started!")
+		var angle_offset = deg_to_rad(
+			(float(i) - float(spike_count - 1) / 2.0) * spike_spread
+		)
+
+		var final_direction = base_direction.rotated(angle_offset)
+
+		get_tree().current_scene.add_child(spike)
+
+		spike.global_position = spike_spawn.global_position
+		spike.direction = final_direction
+
+	print("Hedgehog fired ", spike_count, " spikes!")
 
 
-func handle_attack(delta: float) -> void:
-	attack_timer -= delta
-	velocity.x = direction * attack_speed
+func _on_animation_finished() -> void:
+	if sprite.animation != "Attack":
+		return
 
-	if attack_timer <= 0.0:
-		is_attacking = false
-		velocity.x = 0.0
-		sprite.play("Idle")
+	attacking = false
+	start_attack_cooldown()
 
 
-func update_facing() -> void:
-	sprite.flip_h = direction < 0.0
-	wall_ray.target_position = Vector2(18.0 * direction, 0.0)
-	ground_ray.position.x = 12.0 * direction
+func start_attack_cooldown() -> void:
+	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
+
+
+func update_animation() -> void:
+	if attacking:
+		sprite.flip_h = direction < 0
+		return
+
+	if player_detected:
+		if sprite.animation != "Idle":
+			sprite.play("Idle")
+
+	elif absf(velocity.x) > 1.0:
+		if sprite.animation != "Walk":
+			sprite.play("Walk")
+	else:
+		if sprite.animation != "Idle":
+			sprite.play("Idle")
+
+	sprite.flip_h = direction < 0
