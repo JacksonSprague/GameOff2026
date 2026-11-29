@@ -1,38 +1,56 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
+@export_group("Mouse Settings")
+@export var mouse_sensitivity: float = 0.005
+@export var smooth_speed: float = 15.0
 
-func _physics_process(delta: float) -> void:
+@onready var camera: Camera3D = $Camera3D
 
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		velocity.x = 0
-		velocity.z = 0
-		move_and_slide()
-		return
-#1
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+var target_rotation_x: float = 0.0
+var target_rotation_y: float = PI
 
-	if Input.is_action_just_pressed("Jump3D") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+var current_rotation_x: float = 0.0
+var current_rotation_y: float = PI
 
-	var input_dir := Input.get_vector(
-		"Left3D",
-		"Right3D",
-		"Forward3D",
-        "Back3D"
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			return
+
+		target_rotation_y -= event.relative.x * mouse_sensitivity
+		target_rotation_x -= event.relative.y * mouse_sensitivity
+
+		target_rotation_x = clampf(
+			target_rotation_x,
+			deg_to_rad(-80),
+			deg_to_rad(80)
+		)
+
+
+func _process(delta: float) -> void:
+	var weight := 1.0 - exp(-smooth_speed * delta)
+
+	current_rotation_x = lerpf(
+		current_rotation_x,
+		target_rotation_x,
+		weight
 	)
 
-	var direction := (transform.basis * Vector3(
-		input_dir.x, 0, input_dir.y
-	)).normalized()
+	current_rotation_y = lerpf(
+		current_rotation_y,
+		target_rotation_y,
+		weight
+	)
 
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+	rotation.y = current_rotation_y
+	camera.rotation.x = current_rotation_x
 
+
+func _physics_process(_delta: float) -> void:
+	velocity = Vector3.ZERO
 	move_and_slide()

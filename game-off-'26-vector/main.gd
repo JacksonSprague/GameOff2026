@@ -7,11 +7,16 @@ extends Node3D
 @export_group("Screen Transition")
 @export var slide_duration: float = 0.4
 
+@export_group("Game Camera Zoom")
+@export var game_zoom_step: float = 0.2
+
 @onready var screen: MeshInstance3D = $Screen
 
 @onready var game_viewport: SubViewport = $CameraMonitor/GameViewport
 @onready var security_viewport: SubViewport = $CameraMonitor/SecurityViewport
 @onready var feed_camera: Camera3D = $CameraMonitor/SecurityViewport/Camera3D
+
+@onready var cheat_sound: AudioStreamPlayer = $CheatSound
 
 @onready var camera_ui: Control = $CameraMonitor/SecurityViewport/CameraUI
 @onready var static_transition: VideoStreamPlayer = $CameraMonitor/SecurityViewport/CameraUI/StaticTransition
@@ -38,6 +43,21 @@ var transitioning: bool = false
 
 var screen_material: ShaderMaterial
 var current_screen_texture: Texture2D
+
+# SECRET CHEAT CODE
+var cheat_sequence: Array[Key] = [
+	KEY_UP,
+	KEY_UP,
+	KEY_DOWN,
+	KEY_DOWN,
+	KEY_LEFT,
+	KEY_RIGHT,
+	KEY_LEFT,
+	KEY_RIGHT
+]
+
+var cheat_progress: int = 0
+var secret_character_unlocked: bool = false
 
 
 func _ready() -> void:
@@ -105,6 +125,10 @@ func _input(event: InputEvent) -> void:
 	if transitioning:
 		return
 
+	# Check cheat code while on the main menu.
+	if not game_started and not monitor_open:
+		check_cheat_code(event)
+
 	if event is InputEventKey:
 		if event.keycode == KEY_TAB and event.pressed and not event.echo:
 			if monitor_open:
@@ -115,14 +139,30 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-	if event is InputEventMouseButton and event.pressed and monitor_open:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			scroll_camera(-1)
-			get_viewport().set_input_as_handled()
+	# Mouse wheel controls.
+	if event is InputEventMouseButton and event.pressed:
 
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			scroll_camera(1)
-			get_viewport().set_input_as_handled()
+		if monitor_open:
+			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+				scroll_camera(-1)
+				get_viewport().set_input_as_handled()
+				return
+
+			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				scroll_camera(1)
+				get_viewport().set_input_as_handled()
+				return
+
+		elif game_started:
+			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+				forward_game_zoom(game_zoom_step)
+				get_viewport().set_input_as_handled()
+				return
+
+			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				forward_game_zoom(-game_zoom_step)
+				get_viewport().set_input_as_handled()
+				return
 
 	if event.is_action_pressed("ui_accept"):
 		if not game_started:
@@ -133,6 +173,92 @@ func _input(event: InputEvent) -> void:
 				main_menu._on_enter_pressed()
 
 			get_viewport().set_input_as_handled()
+
+
+# SECRET CHEAT CODE DETECTION
+func check_cheat_code(event: InputEvent) -> void:
+	if not event is InputEventKey:
+		return
+
+	if not event.pressed or event.echo:
+		return
+
+	if secret_character_unlocked:
+		return
+
+	var key: Key = event.keycode
+
+	if key not in cheat_sequence:
+		return
+
+	if key == cheat_sequence[cheat_progress]:
+		cheat_progress += 1
+	else:
+		cheat_progress = 0
+
+		if key == cheat_sequence[0]:
+			cheat_progress = 1
+
+	if cheat_progress >= cheat_sequence.size():
+		secret_character_unlocked = true
+
+		var main_menu = game_viewport.get_node_or_null("MainMenu2D")
+
+		if main_menu != null:
+			main_menu.unlock_secret_character()
+
+		show_cheat_notification()
+		cheat_sound.play()
+
+		print("SECRET CHARACTER UNLOCKED!")
+
+
+# CHEAT CODE NOTIFICATION
+func show_cheat_notification() -> void:
+	var canvas := CanvasLayer.new()
+	canvas.name = "CheatNotification"
+	canvas.layer = 100
+
+	game_viewport.add_child(canvas)
+
+	var label := Label.new()
+	label.text = "CHEATCODE ACTIVATED!"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	label.add_theme_font_size_override("font_size", 42)
+	label.add_theme_color_override("font_color", Color.YELLOW)
+	label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	label.add_theme_constant_override("shadow_offset_x", 4)
+	label.add_theme_constant_override("shadow_offset_y", 4)
+
+	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	label.position = Vector2(-300, -40)
+	label.size = Vector2(600, 80)
+
+	canvas.add_child(label)
+
+	await get_tree().create_timer(3.0).timeout
+
+	if is_instance_valid(canvas):
+		canvas.queue_free()
+
+
+func forward_game_zoom(amount: float) -> void:
+	var game_camera = game_viewport.find_child(
+		"Camera2D",
+		true,
+		false
+	)
+
+	if game_camera == null:
+		push_warning("Could not find Camera2D inside GameViewport!")
+		return
+
+	if game_camera.has_method("change_zoom"):
+		game_camera.change_zoom(amount)
+	else:
+		push_warning("Camera2D is missing the change_zoom() function!")
 
 
 func update_camera_indicators() -> void:
@@ -181,13 +307,11 @@ func close_monitor() -> void:
 	static_transition.stop()
 	static_transition.visible = false
 
-	# Keep the camera UI visible during the slide.
 	await slide_to(
 		game_viewport.get_texture(),
 		-1.0
 	)
 
-	# Hide the UI only after the transition finishes.
 	camera_ui.visible = false
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

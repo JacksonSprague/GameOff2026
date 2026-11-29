@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dpq3pd83f4pcw"
+path="res://.godot/imported/vadim_makes_sound-retro-arcade-stage-clear-622946.mp3-1ddf27685f2f1053ac1edef1ec30cd8b.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/vadim_makes_sound-retro-arcade-stage-clear-622946.mp3"
+dest_files=["res://.godot/imported/vadim_makes_sound-retro-arcade-stage-clear-622946.mp3-1ddf27685f2f1053ac1edef1ec30cd8b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

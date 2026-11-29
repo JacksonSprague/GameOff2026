@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ckveq4gm4is4h"
+path="res://.godot/imported/coin-pickup.mp3-95dac6e9612ca90762154680211d27d6.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/coin-pickup.mp3"
+dest_files=["res://.godot/imported/coin-pickup.mp3-95dac6e9612ca90762154680211d27d6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

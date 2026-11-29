@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 @onready var camera: Camera2D = $Camera2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var footstep_sound: AudioStreamPlayer = $"../FootstepSound"
+@onready var jump_sound: AudioStreamPlayer = $JumpSound
 
 @export_group("Movement")
 @export var move_speed: float = 240.0
@@ -53,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	update_camera_shake()
 	update_animation()
+	update_footstep_sound()
 
 	if is_on_floor() and velocity.y >= 0.0:
 		is_leaping = false
@@ -84,12 +87,21 @@ func handle_movement(delta: float) -> void:
 		)
 
 
+func update_footstep_sound() -> void:
+	if is_on_floor() and absf(velocity.x) > 10.0:
+		if not footstep_sound.playing:
+			footstep_sound.play()
+	else:
+		footstep_sound.stop()
+
+
 func handle_jump() -> void:
 	if is_charging or is_leaping:
 		return
 
 	if Input.is_action_just_pressed("Jump2D") and is_on_floor():
 		velocity.y = -jump_force
+		jump_sound.play()
 		start_jump_animation()
 
 	if Input.is_action_just_released("Jump2D") and velocity.y < 0.0:
@@ -147,6 +159,8 @@ func release_leap() -> void:
 
 	velocity.x = leap_direction * horizontal_force
 	velocity.y = -vertical_force
+
+	jump_sound.play()
 
 	is_charging = false
 	is_leaping = true

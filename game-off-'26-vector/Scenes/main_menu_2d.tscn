@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ctt2pl07q4k8k" path="res://Scenes/main_menu_2d.gd" id="1_21ktx"]
 [ext_resource type="Texture2D" uid="uid://dq41r2ph4kblc" path="res://Assets/2D assets/Background/FantasyField-BgStatic-HD.png" id="1_jbyap"]
+[ext_resource type="SpriteFrames" uid="uid://boe7x8wvq56sq" path="res://SUPERSECRETFOLDER/BlanketCat.tres" id="2_0gwuh"]
 
 [sub_resource type="SystemFont" id="SystemFont_1bvlg"]
+subpixel_positioning = 0
 
 [sub_resource type="Theme" id="Theme_fp8kb"]
 default_font = SubResource("SystemFont_1bvlg")
@@ -16,6 +18,7 @@ shadow_color = Color(0, 0, 0, 0.9098039)
 
 [node name="MainMenu2D" type="Node2D" unique_id=1140625555]
 script = ExtResource("1_21ktx")
+alternate_sprite_frames = ExtResource("2_0gwuh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=916286082]
 texture = ExtResource("1_jbyap")

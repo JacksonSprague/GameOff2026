@@ -5,7 +5,7 @@ signal health_changed(current_health, max_health)
 signal died
 
 @export_group("Health")
-@export var max_health: int = 3
+@export var max_health: int = 5
 @export var invincibility_time: float = 1.0
 
 @export_group("Damage Animation")
@@ -22,6 +22,8 @@ signal died
 
 @onready var player: CharacterBody2D = get_parent()
 @onready var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
+@onready var hurt_sound: AudioStreamPlayer = $"../../HurtSound"
+@onready var game_over_sound: AudioStreamPlayer = $"../../GameOverSound"
 
 var current_health: int
 var invincible: bool = false
@@ -121,6 +123,7 @@ func take_damage(amount: int) -> void:
 		return
 
 	start_invincibility()
+	hurt_sound.play()
 
 
 func heal(amount: int) -> void:
@@ -180,6 +183,7 @@ func damage_animation() -> void:
 
 
 func show_game_over() -> void:
+	game_over_sound.play()
 	if game_over:
 		return
 

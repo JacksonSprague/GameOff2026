@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8jof55egahly"]
+
+[ext_resource type="Script" uid="uid://c7t27cpetxwjo" path="res://trash_bag.gd" id="1_m27ip"]
+[ext_resource type="Texture2D" uid="uid://6fa7sa0ppmk7" path="res://Assets/2D assets/trash assets/garbage bag small 1.png" id="2_0eajq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ioyp"]
+radius = 6.0827627
+
+[node name="TrashBag" type="Area2D" unique_id=489627142]
+script = ExtResource("1_m27ip")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1017327353]
+texture = ExtResource("2_0eajq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1320525228]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_6ioyp")

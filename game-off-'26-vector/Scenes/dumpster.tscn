@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://biukbafwvkn2b"]
+
+[ext_resource type="Script" uid="uid://c4pcxaffkw55t" path="res://dumpster.gd" id="1_hlnjx"]
+[ext_resource type="Texture2D" uid="uid://jay42v4qrc4v" path="res://Assets/2D assets/trash assets/dumpster_sprite.png" id="2_4he88"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvuwu"]
+size = Vector2(82, 71)
+
+[node name="Dumpster" type="Area2D" unique_id=731761183]
+scale = Vector2(2.725, 2.725)
+script = ExtResource("1_hlnjx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=582368344]
+texture = ExtResource("2_4he88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=704338053]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_bvuwu")
