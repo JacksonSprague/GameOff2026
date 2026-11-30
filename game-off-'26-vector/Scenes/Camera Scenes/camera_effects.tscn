@@ -9,7 +9,7 @@ shader = ExtResource("1_mmjr0")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s4gvi"]
 shader = ExtResource("2_rr51g")
-shader_parameter/noise_strength = 0.34000001615
+shader_parameter/noise_strength = 0.15200000722
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6m03c"]
 shader = ExtResource("2_h4c66")

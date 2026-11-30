@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgj8ent2svo3c"
-path.s3tc="res://.godot/imported/Ch22_nonPBR_5.png-f957382d0b1d273bb625fb9219aa3ba8.s3tc.ctex"
+uid="uid://clx1407552m3m"
+path.s3tc="res://.godot/imported/Parent1_Ch22_1001_Glossiness.png-a8a81dc28ae0b6393786e7ba5b3471f0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "f84500c57f5edd81722fc3ac9abb5920"
+"md5": "57d3462e1e5f8cb7e0f1dbab1d6e1c1e"
 }
 
 [deps]
 
-source_file="res://Parents/Ch22_nonPBR_5.png"
-dest_files=["res://.godot/imported/Ch22_nonPBR_5.png-f957382d0b1d273bb625fb9219aa3ba8.s3tc.ctex"]
+source_file="res://Parents/Parent1_Ch22_1001_Glossiness.png"
+dest_files=["res://.godot/imported/Parent1_Ch22_1001_Glossiness.png-a8a81dc28ae0b6393786e7ba5b3471f0.s3tc.ctex"]
 
 [params]
 
@@ -25,12 +25,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://Parents/Ch22_nonPBR_5.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

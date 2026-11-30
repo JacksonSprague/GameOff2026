@@ -110,7 +110,7 @@ layout_mode = 0
 offset_left = 1451.0
 offset_top = 638.0
 offset_right = 1907.0
-offset_bottom = 1068.0
+offset_bottom = 1036.0
 scale = Vector2(0.25, 0.25)
 offset_transform_scale = Vector2(0.34, 0.34)
 texture_normal = ExtResource("1_ao8ya")
@@ -143,21 +143,21 @@ layout_mode = 0
 mouse_filter = 1
 
 [node name="LivingRoomIndicator" type="AnimatedSprite2D" parent="." unique_id=1843706969]
-position = Vector2(490, 448.99997)
-scale = Vector2(0.29, 0.29)
+position = Vector2(458, 531)
+scale = Vector2(0.21959211, 0.29)
 sprite_frames = SubResource("SpriteFrames_fp8kb")
 autoplay = "default"
-frame_progress = 0.94290334
+frame_progress = 0.5219829
 
 [node name="KitchenIndicator" type="AnimatedSprite2D" parent="." unique_id=216549349]
-position = Vector2(387.615, 555.82)
+position = Vector2(393, 656)
 scale = Vector2(0.29, 0.29)
 sprite_frames = SubResource("SpriteFrames_1bvlg")
 autoplay = "default"
-frame_progress = 0.6674536
+frame_progress = 0.4687582
 
 [node name="HallwayIndicator" type="AnimatedSprite2D" parent="." unique_id=632517241]
-position = Vector2(432.99997, 706)
+position = Vector2(418, 812.99994)
 scale = Vector2(0.29, 0.29)
 sprite_frames = SubResource("SpriteFrames_u045e")
 autoplay = "default"

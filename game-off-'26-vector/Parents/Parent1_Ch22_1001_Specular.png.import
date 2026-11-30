@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dug8scx4uhfop"
-path="res://.godot/imported/Ch31_nonPBR_1.png-6124c77011347fca13c6dbcd2561afa5.ctex"
+uid="uid://dj50e7ffr4k8t"
+path="res://.godot/imported/Parent1_Ch22_1001_Specular.png-a3e09a322a70686e7fd5f67a8003685f.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "cc54f89ab2f803775b259523df174726"
+"md5": "1d1df43c8a3bc0e31e27d0261439f1e9"
 }
 
 [deps]
 
-source_file="res://Parents/Ch31_nonPBR_1.png"
-dest_files=["res://.godot/imported/Ch31_nonPBR_1.png-6124c77011347fca13c6dbcd2561afa5.ctex"]
+source_file="res://Parents/Parent1_Ch22_1001_Specular.png"
+dest_files=["res://.godot/imported/Parent1_Ch22_1001_Specular.png-a3e09a322a70686e7fd5f67a8003685f.ctex"]
 
 [params]
 

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ef44b5wyvcnt"
-path="res://.godot/imported/Ch31_nonPBR.fbx-161c59ee6651632a1a08682fb7b7a7c5.scn"
+uid="uid://ckt6maq57uw31"
+path="res://.godot/imported/Parent1.glb-ee72a4c9e62f1ede2ef6b00e3602e236.scn"
 
 [deps]
 
-source_file="res://Parents/Ch31_nonPBR.fbx"
-dest_files=["res://.godot/imported/Ch31_nonPBR.fbx-161c59ee6651632a1a08682fb7b7a7c5.scn"]
+source_file="res://Parents/Parent1.glb"
+dest_files=["res://.godot/imported/Parent1.glb-ee72a4c9e62f1ede2ef6b00e3602e236.scn"]
 
 [params]
 
@@ -32,7 +32,7 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=true
+animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
@@ -40,7 +40,6 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-fbx/importer=0
-fbx/allow_geometry_helper_nodes=false
-fbx/embedded_image_handling=1
-fbx/naming_version=2
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

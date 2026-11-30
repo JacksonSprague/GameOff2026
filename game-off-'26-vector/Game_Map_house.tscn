@@ -16,7 +16,7 @@ sky_material = SubResource("ProceduralSkyMaterial_metfq")
 background_mode = 2
 sky = SubResource("Sky_6syyc")
 ambient_light_source = 2
-ambient_light_color = Color(0.109341, 0.109341, 0.109341, 1)
+ambient_light_color = Color(0.20871013, 0.20871016, 0.20871013, 1)
 tonemap_mode = 2
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_vy7fe"]
@@ -246,10 +246,11 @@ cull_mask = 1
 
 [node name="Roof" type="MeshInstance3D" parent="." unique_id=1044434009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25317574, 4.393241, 13.273953)
+visible = false
 mesh = SubResource("BoxMesh_drbsq")
 
 [node name="CheatSound" type="AudioStreamPlayer" parent="." unique_id=471014650]
 stream = SubResource("AudioStreamMP3_d7e5y")
 
 [node name="3D Character2" parent="." unique_id=1759237497 instance=ExtResource("6_ykp4j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4267845, 0.62117904, 2.3763528)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22500849, 0.1140396, 13.524474)
