@@ -9,6 +9,10 @@ extends Node3D
 
 @export_group("Game Camera Zoom")
 @export var game_zoom_step: float = 0.2
+@onready var game_music: AudioStreamPlayer3D = $Game_Music
+@onready var cam_music: AudioStreamPlayer3D = $Cam_Music
+@onready var cam_static_long: AudioStreamPlayer3D = $Cam_Static_long
+@onready var cam_swap: AudioStreamPlayer3D = $Cam_Swap
 
 @onready var screen: MeshInstance3D = $Screen
 
@@ -67,6 +71,18 @@ func _ready() -> void:
 	game_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.world_3d = get_viewport().world_3d
+	cam_music.playing=true
+	game_music.playing=true
+	cam_static_long.playing=true
+	var timer = Timer.new()
+	timer.wait_time = 0.1
+	timer.one_shot = true
+	add_child(timer)
+	timer.start()
+	await timer.timeout
+	cam_music.stream_paused=true
+	game_music.stream_paused=true
+	cam_static_long.stream_paused=true
 
 	var transition_shader := load(
         "res://monitor_transition.gdshader"
@@ -130,15 +146,23 @@ func _input(event: InputEvent) -> void:
 
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_TAB:
+
 			if monitor_open:
 				close_monitor()
+				game_music.stream_paused=false
+				cam_static_long.stream_paused=true
+				cam_music.stream_paused=true
 			else:
 				open_monitor()
+				game_music.stream_paused=true
+				cam_static_long.stream_paused=false
+				cam_music.stream_paused=false
 
 			get_viewport().set_input_as_handled()
 			return
 
 		if event.keycode == KEY_SPACE and monitor_open:
+			cam_swap.play()
 			scroll_camera(1)
 			get_viewport().set_input_as_handled()
 			return
@@ -160,6 +184,7 @@ func _input(event: InputEvent) -> void:
 			var main_menu = game_viewport.get_node_or_null("MainMenu2D")
 
 			if main_menu != null:
+				game_music.stream_paused=false
 				game_started = true
 				main_menu._on_enter_pressed()
 

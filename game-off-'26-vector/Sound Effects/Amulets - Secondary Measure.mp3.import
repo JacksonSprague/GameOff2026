@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://h6q4wf1cbsly"
+path="res://.godot/imported/Amulets - Secondary Measure.mp3-250c6e212c6d3b96bf571c9cfa369349.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/Amulets - Secondary Measure.mp3"
+dest_files=["res://.godot/imported/Amulets - Secondary Measure.mp3-250c6e212c6d3b96bf571c9cfa369349.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
