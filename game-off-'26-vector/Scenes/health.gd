@@ -4,6 +4,15 @@ extends Node
 signal health_changed(current_health, max_health)
 signal died
 
+@export_group("System Toggles")
+@export var health_enabled: bool = true
+@export var health_ui_enabled: bool = true
+@export var invincibility_enabled: bool = true
+@export var damage_animation_enabled: bool = true
+@export var damage_sound_enabled: bool = true
+@export var game_over_enabled: bool = true
+@export var game_over_sound_enabled: bool = true
+
 @export_group("Health")
 @export var max_health: int = 5
 @export var invincibility_time: float = 1.0
@@ -19,6 +28,7 @@ signal died
 @export var pixel_font: Font
 @export var game_over_font_size: int = 32
 @export var restart_font_size: int = 12
+@export var level_one_scene: PackedScene
 
 @onready var player: CharacterBody2D = get_parent()
 @onready var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
@@ -38,11 +48,11 @@ var hearts_label: Label
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-
 	current_health = max_health
 
-	create_health_ui()
-	update_health_ui()
+	if health_ui_enabled:
+		create_health_ui()
+		update_health_ui()
 
 	health_changed.emit(current_health, max_health)
 
@@ -53,8 +63,9 @@ func create_health_ui() -> void:
 	var viewport := player.get_viewport()
 
 	canvas_layer = CanvasLayer.new()
-	canvas_layer.name = "GameplayCanvas"
+	canvas_layer.name = "GameplayCanvas_" + str(player.get_instance_id())
 	canvas_layer.layer = 10
+	canvas_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	viewport.add_child(canvas_layer)
 
 	ui_root = Control.new()
@@ -67,28 +78,19 @@ func create_health_ui() -> void:
 	hearts_label.name = "Hearts"
 	hearts_label.position = Vector2(30, 25)
 
-	hearts_label.add_theme_font_size_override(
-		"font_size", heart_size
-	)
-	hearts_label.add_theme_color_override(
-		"font_color", Color.RED
-	)
-	hearts_label.add_theme_color_override(
-		"font_shadow_color", Color.BLACK
-	)
-	hearts_label.add_theme_constant_override(
-		"shadow_offset_x", 2
-	)
-	hearts_label.add_theme_constant_override(
-		"shadow_offset_y", 2
-	)
+	hearts_label.add_theme_font_size_override("font_size", heart_size)
+	hearts_label.add_theme_color_override("font_color", Color.RED)
+	hearts_label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	hearts_label.add_theme_constant_override("shadow_offset_x", 2)
+	hearts_label.add_theme_constant_override("shadow_offset_y", 2)
 
 	ui_root.add_child(hearts_label)
 
-	print("Health UI created.")
-
 
 func update_health_ui() -> void:
+	if not health_ui_enabled:
+		return
+
 	if not is_instance_valid(hearts_label):
 		return
 
@@ -107,6 +109,9 @@ func update_health_ui() -> void:
 
 
 func take_damage(amount: int) -> void:
+	if not health_enabled or amount <= 0:
+		return
+
 	if invincible or game_over or current_health <= 0:
 		return
 
@@ -119,14 +124,23 @@ func take_damage(amount: int) -> void:
 
 	if current_health <= 0:
 		died.emit()
-		show_game_over()
+
+		if game_over_enabled:
+			show_game_over()
+
 		return
 
-	start_invincibility()
-	hurt_sound.play()
+	if invincibility_enabled:
+		start_invincibility()
+
+	if damage_sound_enabled and is_instance_valid(hurt_sound):
+		hurt_sound.play()
 
 
 func heal(amount: int) -> void:
+	if not health_enabled or amount <= 0:
+		return
+
 	if game_over or current_health <= 0:
 		return
 
@@ -139,11 +153,10 @@ func heal(amount: int) -> void:
 func start_invincibility() -> void:
 	invincible = true
 
-	damage_animation()
+	if damage_animation_enabled:
+		damage_animation()
 
-	await get_tree().create_timer(
-		invincibility_time, true
-	).timeout
+	await get_tree().create_timer(invincibility_time, true).timeout
 
 	if game_over:
 		return
@@ -170,9 +183,7 @@ func damage_animation() -> void:
 
 		sprite.visible = true
 
-		await get_tree().create_timer(
-			blink_interval, true
-		).timeout
+		await get_tree().create_timer(blink_interval, true).timeout
 
 		elapsed += blink_interval
 		blink_on = not blink_on
@@ -183,11 +194,13 @@ func damage_animation() -> void:
 
 
 func show_game_over() -> void:
-	game_over_sound.play()
 	if game_over:
 		return
 
 	game_over = true
+
+	if game_over_sound_enabled and is_instance_valid(game_over_sound):
+		game_over_sound.play()
 
 	var viewport := player.get_viewport()
 	game_root = player
@@ -195,25 +208,18 @@ func show_game_over() -> void:
 	while game_root.get_parent() != viewport:
 		game_root = game_root.get_parent()
 
-	print("Game Over root: ", game_root.name)
-
-	# Stop the gameplay but keep Health processing.
 	game_root.process_mode = Node.PROCESS_MODE_DISABLED
 
 	var background := ColorRect.new()
 	background.name = "GameOverBackground"
 	background.color = Color(0, 0, 0, 0.85)
-	background.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	ui_root.add_child(background)
 
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.add_child(center)
 
 	var vertical := VBoxContainer.new()
@@ -233,26 +239,16 @@ func show_game_over() -> void:
 		lose_label.add_theme_font_override("font", pixel_font)
 		restart_label.add_theme_font_override("font", pixel_font)
 
-	lose_label.add_theme_font_size_override(
-		"font_size", game_over_font_size
-	)
-	lose_label.add_theme_color_override(
-		"font_color", Color.RED
-	)
+	lose_label.add_theme_font_size_override("font_size", game_over_font_size)
+	lose_label.add_theme_color_override("font_color", Color.RED)
 
-	restart_label.add_theme_font_size_override(
-		"font_size", restart_font_size
-	)
-	restart_label.add_theme_color_override(
-		"font_color", Color.WHITE
-	)
+	restart_label.add_theme_font_size_override("font_size", restart_font_size)
+	restart_label.add_theme_color_override("font_color", Color.WHITE)
 
 	vertical.add_child(lose_label)
 	vertical.add_child(restart_label)
 
-	await get_tree().create_timer(
-		game_over_delay, true
-	).timeout
+	await get_tree().create_timer(game_over_delay, true).timeout
 
 	if not is_instance_valid(restart_label):
 		return
@@ -275,36 +271,23 @@ func restart_game() -> void:
 
 	can_restart = false
 
-	if not is_instance_valid(game_root):
-		push_error("Could not find gameplay scene!")
+	if level_one_scene == null:
+		push_error("Assign Level 1 to Level One Scene in the Inspector!")
+		can_restart = true
 		return
 
-	var scene_path := game_root.scene_file_path
+	var viewport := player.get_viewport()
+	var new_game := level_one_scene.instantiate()
 
-	if scene_path.is_empty():
-		push_error("Gameplay scene has no saved scene path!")
-		return
+	viewport.add_child(new_game)
 
-	var packed_scene := load(scene_path) as PackedScene
-
-	if packed_scene == null:
-		push_error("Could not load gameplay scene!")
-		return
-
-	# Remove the old UI, including the Game Over overlay.
 	if is_instance_valid(canvas_layer):
 		canvas_layer.queue_free()
 
-	# Instantiate a completely fresh gameplay scene.
-	var parent := game_root.get_parent()
-	var old_index := game_root.get_index()
+	if is_instance_valid(game_root):
+		game_root.queue_free()
 
-	var new_game := packed_scene.instantiate()
 
-	parent.add_child(new_game)
-	parent.move_child(new_game, old_index)
-
-	# Delete the old game and its Health node.
-	game_root.queue_free()
-
-	print("Game restarted. Old Game Over screen removed.")
+func remove_health_ui() -> void:
+	if is_instance_valid(canvas_layer):
+		canvas_layer.queue_free()

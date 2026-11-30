@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c8vmjucqunsn3" path="res://Scenes/level_1.gd" id="1_6ioyp"]
 [ext_resource type="Texture2D" uid="uid://cnhnx4834d0u1" path="res://Assets/2D assets/Background/FantasyField-BgLayer1.png" id="1_xrdnt"]
+[ext_resource type="PackedScene" uid="uid://5iiackqgng6f" path="res://Scenes/level_2.tscn" id="2_dlmop"]
 [ext_resource type="Texture2D" uid="uid://dmbs0aphulsot" path="res://Assets/2D assets/Background/FantasyField-BgLayer2.png" id="2_wrinw"]
 [ext_resource type="Texture2D" uid="uid://bxoki107127mo" path="res://Assets/2D assets/Background/FantasyField-BgLayer3.png" id="3_chwpn"]
 [ext_resource type="Texture2D" uid="uid://omj30k75xbk3" path="res://Assets/2D assets/Background/FantasyField-BgLayer4.png" id="4_af3po"]
@@ -21,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://ip8yojj2uwrn" path="res://Sound Effects/freesound_community-080047_lose_funny_retro_video-game-80925.mp3" id="19_yltlr"]
 [ext_resource type="AudioStream" uid="uid://dpq3pd83f4pcw" path="res://Sound Effects/vadim_makes_sound-retro-arcade-stage-clear-622946.mp3" id="20_6ssoq"]
 [ext_resource type="AudioStream" uid="uid://chxtckx53awvd" path="res://Sound Effects/dragon-studio-footsteps-on-the-nature-trail-419017.mp3" id="21_imks0"]
+[ext_resource type="PackedScene" uid="uid://dxkeg8yplrrev" path="res://Scenes/heart_pickup.tscn" id="23_sda17"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8i23i"]
 texture = ExtResource("7_6ioyp")
@@ -228,6 +230,7 @@ data = PackedByteArray("SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 [node name="Level1" type="Node2D" unique_id=154868023 groups=["level_manager"]]
 script = ExtResource("1_6ioyp")
 counter_font_size = 36
+next_level_scene = ExtResource("2_dlmop")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=534539179]
 scroll_offset = Vector2(-1332, 420)
@@ -425,3 +428,7 @@ stream = ExtResource("20_6ssoq")
 [node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=279164273]
 process_mode = 3
 stream = ExtResource("21_imks0")
+
+[node name="HeartPickup" parent="." unique_id=1574182109 instance=ExtResource("23_sda17")]
+position = Vector2(-323, 325)
+scale = Vector2(3.77, 3.77)

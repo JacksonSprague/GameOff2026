@@ -2,12 +2,15 @@
 extends Node2D
 
 @export_group("Collectibles")
-@export var total_trash_bags: int = 10
+@export var total_trash_bags: int = 1
 
 @export_group("Counter Appearance")
 @export var counter_position := Vector2(1650, 20)
 @export var counter_font_size: int = 24
 @export var counter_color: Color = Color.WHITE
+
+@export_group("Level Progression")
+@export var next_level_scene: PackedScene
 
 @onready var pickup_sound: AudioStreamPlayer = $PickupSound
 @onready var win_sound: AudioStreamPlayer = $WinSound
@@ -22,6 +25,14 @@ func _ready() -> void:
 
 	create_trash_counter()
 	update_trash_counter()
+
+
+func _process(_delta: float) -> void:
+	if not level_completed:
+		return
+
+	if Input.is_action_just_pressed("ui_accept"):
+		load_next_level()
 
 
 func create_trash_counter() -> void:
@@ -61,9 +72,10 @@ func create_trash_counter() -> void:
 
 
 func collect_trash_bag() -> void:
-	pickup_sound.play()
 	if level_completed:
 		return
+
+	pickup_sound.play()
 
 	collected_trash_bags = min(
 		collected_trash_bags + 1,
@@ -97,7 +109,7 @@ func all_trash_collected() -> void:
 	print("ALL TRASH COLLECTED! DUMPSTER UNLOCKED!")
 
 	var dumpster = get_tree().get_first_node_in_group(
-        "level_dumpster"
+		"level_dumpster"
 	)
 
 	if dumpster != null:
@@ -107,11 +119,11 @@ func all_trash_collected() -> void:
 
 
 func complete_level() -> void:
-	win_sound.play()
 	if level_completed:
 		return
 
 	level_completed = true
+	win_sound.play()
 
 	print("LEVEL COMPLETED!")
 
@@ -166,5 +178,91 @@ func show_victory_screen() -> void:
 		"font_color", Color.WHITE
 	)
 
+	var continue_label := Label.new()
+	continue_label.text = "PRESS ENTER TO CONTINUE"
+	continue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	continue_label.add_theme_font_size_override(
+		"font_size", 42
+	)
+	continue_label.add_theme_color_override(
+		"font_color", Color.YELLOW
+	)
+
 	vertical.add_child(title)
 	vertical.add_child(subtitle)
+	vertical.add_child(continue_label)
+
+
+
+
+
+func load_next_level() -> void:
+	if next_level_scene == null:
+		push_error("Level 2 scene has not been assigned!")
+		return
+
+	var viewport := get_parent() as SubViewport
+
+	if viewport == null:
+		push_error("Could not find the GameViewport!")
+		return
+
+	var health_to_carry: int = -1
+	var sprite_frames_to_carry: SpriteFrames = null
+
+	var current_player = find_child("Jimothee", true, false)
+	var current_health = null
+
+	if current_player != null:
+		var current_sprite = current_player.find_child(
+			"AnimatedSprite2D", true, false
+		) as AnimatedSprite2D
+
+		if current_sprite != null:
+			sprite_frames_to_carry = current_sprite.sprite_frames
+
+		current_health = current_player.get_node_or_null("Health")
+
+		if current_health != null:
+			health_to_carry = current_health.current_health
+
+	var next_level := next_level_scene.instantiate()
+
+	viewport.add_child(next_level)
+
+	var next_player = next_level.find_child(
+		"Jimothee", true, false
+	)
+
+	if next_player != null:
+		if sprite_frames_to_carry != null:
+			var next_sprite = next_player.find_child(
+				"AnimatedSprite2D", true, false
+			) as AnimatedSprite2D
+
+			if next_sprite != null:
+				next_sprite.sprite_frames = sprite_frames_to_carry
+
+		var next_health = next_player.get_node_or_null("Health")
+
+		if next_health != null and health_to_carry >= 0:
+			next_health.current_health = clampi(
+				health_to_carry,
+				0,
+				next_health.max_health
+			)
+
+			next_health.update_health_ui()
+			next_health.health_changed.emit(
+				next_health.current_health,
+				next_health.max_health
+			)
+
+	if current_health != null:
+		current_health.remove_health_ui()
+
+	viewport.remove_child(self)
+	queue_free()
+
+	print("LEVEL 2 LOADED WITH HEALTH AND CHARACTER CARRIED OVER!")

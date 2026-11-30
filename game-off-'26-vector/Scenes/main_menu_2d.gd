@@ -13,7 +13,7 @@ func unlock_secret_character() -> void:
 
 
 func _on_enter_pressed() -> void:
-	var level = load("res://Scenes/level_1.tscn").instantiate()
+	var level = load("res://Scenes/2dTuto.tscn").instantiate()
 
 	var viewport = get_parent() as SubViewport
 
