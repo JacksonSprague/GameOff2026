@@ -28,7 +28,7 @@ signal died
 @export var pixel_font: Font
 @export var game_over_font_size: int = 32
 @export var restart_font_size: int = 12
-@export var level_one_scene: PackedScene
+@export_file("*.tscn") var level_one_scene_path: String = "res://Scenes/level_1.tscn"
 
 @onready var player: CharacterBody2D = get_parent()
 @onready var sprite: AnimatedSprite2D = player.get_node("AnimatedSprite2D")
@@ -271,13 +271,20 @@ func restart_game() -> void:
 
 	can_restart = false
 
-	if level_one_scene == null:
-		push_error("Assign Level 1 to Level One Scene in the Inspector!")
+	if level_one_scene_path.is_empty():
+		push_error("Assign the Level 1 scene path!")
+		can_restart = true
+		return
+
+	var packed_scene := load(level_one_scene_path) as PackedScene
+
+	if packed_scene == null:
+		push_error("Could not load scene: " + level_one_scene_path)
 		can_restart = true
 		return
 
 	var viewport := player.get_viewport()
-	var new_game := level_one_scene.instantiate()
+	var new_game := packed_scene.instantiate()
 
 	viewport.add_child(new_game)
 

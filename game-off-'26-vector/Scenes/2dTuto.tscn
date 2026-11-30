@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cnhnx4834d0u1" path="res://Assets/2D assets/Background/FantasyField-BgLayer1.png" id="1_fsyim"]
 [ext_resource type="Script" uid="uid://dksnxufd0yeor" path="res://Scenes/2d_tuto.gd" id="1_gkuwg"]
-[ext_resource type="PackedScene" uid="uid://de6qffmv80llj" path="res://Scenes/level_1.tscn" id="2_gmb4e"]
 [ext_resource type="Texture2D" uid="uid://dmbs0aphulsot" path="res://Assets/2D assets/Background/FantasyField-BgLayer2.png" id="2_sy847"]
 [ext_resource type="Texture2D" uid="uid://cx4fvbhdo276u" path="res://Assets/2D assets/Tilemap/tilesetgrass.png" id="2_uf48t"]
 [ext_resource type="Texture2D" uid="uid://ddrnye0panfca" path="res://Assets/2D assets/Background/Abandoned seas full.png" id="3_68i5s"]
@@ -15,10 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://vxj7gtc28bwf" path="res://Assets/2D assets/Background/FantasyField-BgLayer6.png" id="6_0i78w"]
 [ext_resource type="Texture2D" uid="uid://y4g0hak47680" path="res://Assets/2D assets/trash assets/water bottle clean.png" id="6_48suf"]
 [ext_resource type="Texture2D" uid="uid://c0k7x2i7uy7om" path="res://Assets/2D assets/Background/Screenshot 2026-11-24 231420.png" id="7_gmb4e"]
-[ext_resource type="PackedScene" uid="uid://brjj4c2h41dqb" path="res://Scenes/jimothee.tscn" id="7_popy4"]
 [ext_resource type="AudioStream" uid="uid://chxtckx53awvd" path="res://Sound Effects/dragon-studio-footsteps-on-the-nature-trail-419017.mp3" id="8_48suf"]
 [ext_resource type="Texture2D" uid="uid://6fa7sa0ppmk7" path="res://Assets/2D assets/trash assets/garbage bag small 1.png" id="13_dh32f"]
 [ext_resource type="Script" uid="uid://cllvkx8p6buki" path="res://Scenes/fall_zone.gd" id="16_sy847"]
+[ext_resource type="PackedScene" uid="uid://brjj4c2h41dqb" path="res://Scenes/jimothee.tscn" id="17_0i78w"]
 [ext_resource type="PackedScene" uid="uid://biukbafwvkn2b" path="res://Scenes/dumpster.tscn" id="18_vg7h8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_d7e5y"]
@@ -225,7 +224,7 @@ size = Vector2(2420, 136)
 
 [node name="MainMenu2D" type="Node2D" unique_id=1140625555]
 script = ExtResource("1_gkuwg")
-next_level_scene = ExtResource("2_gmb4e")
+next_level_path = "uid://de6qffmv80llj"
 complete_font_size = 64
 restart_font_size = 36
 pixel_font = ExtResource("3_dh32f")
@@ -430,24 +429,19 @@ position = Vector2(719.00006, 792)
 scale = Vector2(2.938, 2.477)
 texture = ExtResource("13_dh32f")
 
-[node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("7_popy4")]
-position = Vector2(157, 868)
-move_speed = 220.0
-jump_force = 350.0
+[node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("17_0i78w")]
+position = Vector2(162, 867)
+move_speed = 200.0
 minimum_leap_horizontal = 150.0
 maximum_leap_horizontal = 300.0
 minimum_leap_vertical = 150.0
 maximum_leap_vertical = 300.0
 
-[node name="Camera2D" parent="Jimothee" index="2" unique_id=1776374621]
-limit_enabled = false
-default_zoom = 3.0
-
 [node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=1677990128]
 process_mode = 3
 stream = ExtResource("8_48suf")
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=309383418]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=309383418]
 position = Vector2(157, 868)
 
 [node name="FallZone" type="Area2D" parent="." unique_id=964178457]
@@ -463,5 +457,3 @@ position = Vector2(941, 792)
 
 [connection signal="body_entered" from="FallZone" to="." method="_on_fall_zone_body_entered"]
 [connection signal="body_entered" from="Dumpster" to="." method="_on_dumpster_body_entered"]
-
-[editable path="Jimothee"]

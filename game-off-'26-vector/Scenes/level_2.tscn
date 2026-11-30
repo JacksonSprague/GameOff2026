@@ -10,16 +10,16 @@
 [ext_resource type="Texture2D" uid="uid://cx4fvbhdo276u" path="res://Assets/2D assets/Tilemap/tilesetgrass.png" id="8_kjoi8"]
 [ext_resource type="Texture2D" uid="uid://ddrnye0panfca" path="res://Assets/2D assets/Background/Abandoned seas full.png" id="9_nuasi"]
 [ext_resource type="Texture2D" uid="uid://d3a1orbxumk7o" path="res://Assets/2D assets/Background/deep_cave_2.png" id="10_kwf64"]
-[ext_resource type="PackedScene" uid="uid://brjj4c2h41dqb" path="res://Scenes/jimothee.tscn" id="11_5s1wx"]
 [ext_resource type="Texture2D" uid="uid://c0k7x2i7uy7om" path="res://Assets/2D assets/Background/Screenshot 2026-11-24 231420.png" id="12_27s1b"]
 [ext_resource type="PackedScene" uid="uid://djwjpxled1xjh" path="res://Scenes/Enemies/hedgehog.tscn" id="13_vib74"]
-[ext_resource type="PackedScene" uid="uid://c8jof55egahly" path="res://Scenes/trash_bag.tscn" id="14_m5eas"]
 [ext_resource type="PackedScene" uid="uid://biukbafwvkn2b" path="res://Scenes/dumpster.tscn" id="15_riph3"]
 [ext_resource type="Script" uid="uid://cllvkx8p6buki" path="res://Scenes/fall_zone.gd" id="16_vf7mf"]
-[ext_resource type="PackedScene" uid="uid://cocqaq26sqx65" path="res://Scenes/fox.tscn" id="17_bn6bc"]
+[ext_resource type="PackedScene" uid="uid://c8jof55egahly" path="res://Scenes/trash_bag.tscn" id="17_bn6bc"]
 [ext_resource type="AudioStream" uid="uid://bbtuukay1eosf" path="res://Sound Effects/53439420-retro-hurt-sound-03-474780.mp3" id="18_da22s"]
 [ext_resource type="AudioStream" uid="uid://ip8yojj2uwrn" path="res://Sound Effects/freesound_community-080047_lose_funny_retro_video-game-80925.mp3" id="19_dv8yo"]
+[ext_resource type="PackedScene" uid="uid://brjj4c2h41dqb" path="res://Scenes/jimothee.tscn" id="20_e2piv"]
 [ext_resource type="AudioStream" uid="uid://dpq3pd83f4pcw" path="res://Sound Effects/vadim_makes_sound-retro-arcade-stage-clear-622946.mp3" id="20_pvfcc"]
+[ext_resource type="PackedScene" uid="uid://dxkeg8yplrrev" path="res://Scenes/heart_pickup.tscn" id="21_ijtdf"]
 [ext_resource type="AudioStream" uid="uid://chxtckx53awvd" path="res://Sound Effects/dragon-studio-footsteps-on-the-nature-trail-419017.mp3" id="21_y1rf3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8i23i"]
@@ -225,8 +225,9 @@ size = Vector2(2420, 136)
 [sub_resource type="AudioStreamMP3" id="AudioStreamMP3_8yhm2"]
 data = PackedByteArray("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xl7A3rdB2aVuq7G4NMhyrMs5j633op4FldPclUCzz6S2S3KSh7jPW8eX72ty2Yv8mLE9Sapdaxp78hsKld5T9BRS6Qvr13X2v8e6pIaZoz9RqH2d0zjONBGMNxlt6Z8YzNQzhhdjHInSPrDMJcW86cEWqKWw1QpIZAbACwFANAbAURhgICAGJEoCJTCSAWE/8xvyNWX1//uwxM8AL9ZBP/nNgkLTuCZ/NyBBgGBf5j8YbqEPNz/FDAYwtWB+hFRZxAhZxB+Fv4NpB1w8whUY0aIpLwbdE4DbIcWzI2MaP1IkcGXmJoyVMjJP8Zsc4UiMwLNJwvoosZKdf8misWCGk4GXiAlIr///mxDS0QE0NjI+cIaSOr//+I6KRBiVTFai4RlSQGWJopkYQEiP////6lE0bzE1RpUVIoqUXiLdY0ilTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xDE1gPAAAGkHAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==")
 
-[node name="Level1" type="Node2D" unique_id=154868023 groups=["level_manager"]]
+[node name="Level2" type="Node2D" unique_id=154868023 groups=["level_manager"]]
 script = ExtResource("1_ijtdf")
+total_trash_bags = 10
 counter_font_size = 36
 
 [node name="Background" type="Parallax2D" parent="." unique_id=534539179]
@@ -298,12 +299,6 @@ tile_set = SubResource("TileSet_fp8kb")
 
 [node name="Decorations" type="TileMapLayer" parent="." unique_id=902328200]
 
-[node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("11_5s1wx")]
-position = Vector2(-208, 362)
-minimum_leap_horizontal = 600.0
-maximum_leap_horizontal = 500.0
-maximum_leap_vertical = 300.0
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=142086854]
 z_index = -1
 position = Vector2(825, 1255.75)
@@ -332,43 +327,43 @@ scale = Vector2(1.565, 1.565)
 
 [node name="Trash" type="Node2D" parent="." unique_id=146161102]
 
-[node name="TrashBag" parent="Trash" unique_id=489627142 instance=ExtResource("14_m5eas")]
+[node name="TrashBag" parent="Trash" unique_id=489627142 instance=ExtResource("17_bn6bc")]
 position = Vector2(-127.99988, 940)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag2" parent="Trash" unique_id=1093078361 instance=ExtResource("14_m5eas")]
+[node name="TrashBag2" parent="Trash" unique_id=1093078361 instance=ExtResource("17_bn6bc")]
 position = Vector2(793.99994, 909)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag3" parent="Trash" unique_id=215605106 instance=ExtResource("14_m5eas")]
+[node name="TrashBag3" parent="Trash" unique_id=215605106 instance=ExtResource("17_bn6bc")]
 position = Vector2(1768.0001, 655)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag4" parent="Trash" unique_id=1966574255 instance=ExtResource("14_m5eas")]
+[node name="TrashBag4" parent="Trash" unique_id=1966574255 instance=ExtResource("17_bn6bc")]
 position = Vector2(1864, 1037)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag5" parent="Trash" unique_id=902464296 instance=ExtResource("14_m5eas")]
+[node name="TrashBag5" parent="Trash" unique_id=902464296 instance=ExtResource("17_bn6bc")]
 position = Vector2(1238, 577.00006)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag6" parent="Trash" unique_id=441588271 instance=ExtResource("14_m5eas")]
+[node name="TrashBag6" parent="Trash" unique_id=441588271 instance=ExtResource("17_bn6bc")]
 position = Vector2(291.00006, 623)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag7" parent="Trash" unique_id=1421275999 instance=ExtResource("14_m5eas")]
+[node name="TrashBag7" parent="Trash" unique_id=1421275999 instance=ExtResource("17_bn6bc")]
 position = Vector2(-37.99994, 458.00006)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag8" parent="Trash" unique_id=517146075 instance=ExtResource("14_m5eas")]
+[node name="TrashBag8" parent="Trash" unique_id=517146075 instance=ExtResource("17_bn6bc")]
 position = Vector2(1073, 212.00002)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag9" parent="Trash" unique_id=986218281 instance=ExtResource("14_m5eas")]
+[node name="TrashBag9" parent="Trash" unique_id=986218281 instance=ExtResource("17_bn6bc")]
 position = Vector2(407.00006, 1031)
 scale = Vector2(1.565, 1.565)
 
-[node name="TrashBag10" parent="Trash" unique_id=1116677439 instance=ExtResource("14_m5eas")]
+[node name="TrashBag10" parent="Trash" unique_id=1116677439 instance=ExtResource("17_bn6bc")]
 position = Vector2(-367.99994, 393.00018)
 scale = Vector2(1.565, 1.565)
 
@@ -425,3 +420,15 @@ stream = ExtResource("20_pvfcc")
 [node name="FootstepSound" type="AudioStreamPlayer" parent="." unique_id=279164273]
 process_mode = 3
 stream = ExtResource("21_y1rf3")
+
+[node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("20_e2piv")]
+position = Vector2(-251.99997, 368.00006)
+scale = Vector2(0.73, 0.73)
+minimum_leap_horizontal = 150.0
+maximum_leap_horizontal = 300.0
+minimum_leap_vertical = 200.0
+maximum_leap_vertical = 400.0
+
+[node name="HeartPickup" parent="." unique_id=1574182109 instance=ExtResource("21_ijtdf")]
+position = Vector2(648.0001, 224)
+scale = Vector2(3.045, 3.045)

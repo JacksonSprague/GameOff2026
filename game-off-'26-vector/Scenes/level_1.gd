@@ -10,7 +10,7 @@ extends Node2D
 @export var counter_color: Color = Color.WHITE
 
 @export_group("Level Progression")
-@export var next_level_scene: PackedScene
+@export_file("*.tscn") var next_level_path: String
 
 @onready var pickup_sound: AudioStreamPlayer = $PickupSound
 @onready var win_sound: AudioStreamPlayer = $WinSound
@@ -22,7 +22,6 @@ var level_completed: bool = false
 
 func _ready() -> void:
 	add_to_group("level_manager")
-
 	create_trash_counter()
 	update_trash_counter()
 
@@ -45,28 +44,11 @@ func create_trash_counter() -> void:
 	counter_label.name = "TrashCounter"
 	counter_label.position = counter_position
 
-	counter_label.add_theme_font_size_override(
-		"font_size",
-		counter_font_size
-	)
-
-	counter_label.add_theme_color_override(
-		"font_color",
-		counter_color
-	)
-
-	counter_label.add_theme_color_override(
-		"font_shadow_color",
-		Color.BLACK
-	)
-
-	counter_label.add_theme_constant_override(
-		"shadow_offset_x", 3
-	)
-
-	counter_label.add_theme_constant_override(
-		"shadow_offset_y", 3
-	)
+	counter_label.add_theme_font_size_override("font_size", counter_font_size)
+	counter_label.add_theme_color_override("font_color", counter_color)
+	counter_label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	counter_label.add_theme_constant_override("shadow_offset_x", 3)
+	counter_label.add_theme_constant_override("shadow_offset_y", 3)
 
 	canvas.add_child(counter_label)
 
@@ -77,19 +59,11 @@ func collect_trash_bag() -> void:
 
 	pickup_sound.play()
 
-	collected_trash_bags = min(
-		collected_trash_bags + 1,
-		total_trash_bags
-	)
+	collected_trash_bags = min(collected_trash_bags + 1, total_trash_bags)
 
 	update_trash_counter()
 
-	print(
-		"Trash bags: ",
-		collected_trash_bags,
-		"/",
-		total_trash_bags
-	)
+	print("Trash bags: ", collected_trash_bags, "/", total_trash_bags)
 
 	if collected_trash_bags >= total_trash_bags:
 		all_trash_collected()
@@ -108,9 +82,7 @@ func update_trash_counter() -> void:
 func all_trash_collected() -> void:
 	print("ALL TRASH COLLECTED! DUMPSTER UNLOCKED!")
 
-	var dumpster = get_tree().get_first_node_in_group(
-		"level_dumpster"
-	)
+	var dumpster = get_tree().get_first_node_in_group("level_dumpster")
 
 	if dumpster != null:
 		dumpster.unlock()
@@ -138,56 +110,35 @@ func show_victory_screen() -> void:
 
 	var background := ColorRect.new()
 	background.color = Color(0, 0, 0, 0.85)
-	background.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	canvas.add_child(background)
 
 	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.add_child(center)
 
 	var vertical := VBoxContainer.new()
 	vertical.alignment = BoxContainer.ALIGNMENT_CENTER
-	vertical.add_theme_constant_override(
-		"separation", 25
-	)
+	vertical.add_theme_constant_override("separation", 25)
 	center.add_child(vertical)
 
 	var title := Label.new()
 	title.text = "LEVEL COMPLETE!"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-	title.add_theme_font_size_override(
-		"font_size", 144
-	)
-	title.add_theme_color_override(
-		"font_color", Color.GREEN
-	)
+	title.add_theme_font_size_override("font_size", 144)
+	title.add_theme_color_override("font_color", Color.GREEN)
 
 	var subtitle := Label.new()
 	subtitle.text = "JIMOTHEE FOUND ALL THE TRASH!"
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-	subtitle.add_theme_font_size_override(
-		"font_size", 60
-	)
-	subtitle.add_theme_color_override(
-		"font_color", Color.WHITE
-	)
+	subtitle.add_theme_font_size_override("font_size", 60)
+	subtitle.add_theme_color_override("font_color", Color.WHITE)
 
 	var continue_label := Label.new()
 	continue_label.text = "PRESS ENTER TO CONTINUE"
 	continue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-	continue_label.add_theme_font_size_override(
-		"font_size", 42
-	)
-	continue_label.add_theme_color_override(
-		"font_color", Color.YELLOW
-	)
+	continue_label.add_theme_font_size_override("font_size", 42)
+	continue_label.add_theme_color_override("font_color", Color.YELLOW)
 
 	vertical.add_child(title)
 	vertical.add_child(subtitle)
@@ -195,11 +146,15 @@ func show_victory_screen() -> void:
 
 
 
-
-
 func load_next_level() -> void:
-	if next_level_scene == null:
-		push_error("Level 2 scene has not been assigned!")
+	if next_level_path.is_empty():
+		push_error("Level 2 scene path has not been assigned!")
+		return
+
+	var packed_scene := load(next_level_path) as PackedScene
+
+	if packed_scene == null:
+		push_error("Could not load Level 2: " + next_level_path)
 		return
 
 	var viewport := get_parent() as SubViewport
@@ -215,9 +170,7 @@ func load_next_level() -> void:
 	var current_health = null
 
 	if current_player != null:
-		var current_sprite = current_player.find_child(
-			"AnimatedSprite2D", true, false
-		) as AnimatedSprite2D
+		var current_sprite = current_player.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
 
 		if current_sprite != null:
 			sprite_frames_to_carry = current_sprite.sprite_frames
@@ -227,19 +180,15 @@ func load_next_level() -> void:
 		if current_health != null:
 			health_to_carry = current_health.current_health
 
-	var next_level := next_level_scene.instantiate()
+	var next_level := packed_scene.instantiate()
 
 	viewport.add_child(next_level)
 
-	var next_player = next_level.find_child(
-		"Jimothee", true, false
-	)
+	var next_player = next_level.find_child("Jimothee", true, false)
 
 	if next_player != null:
 		if sprite_frames_to_carry != null:
-			var next_sprite = next_player.find_child(
-				"AnimatedSprite2D", true, false
-			) as AnimatedSprite2D
+			var next_sprite = next_player.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
 
 			if next_sprite != null:
 				next_sprite.sprite_frames = sprite_frames_to_carry
@@ -247,17 +196,9 @@ func load_next_level() -> void:
 		var next_health = next_player.get_node_or_null("Health")
 
 		if next_health != null and health_to_carry >= 0:
-			next_health.current_health = clampi(
-				health_to_carry,
-				0,
-				next_health.max_health
-			)
-
+			next_health.current_health = clampi(health_to_carry, 0, next_health.max_health)
 			next_health.update_health_ui()
-			next_health.health_changed.emit(
-				next_health.current_health,
-				next_health.max_health
-			)
+			next_health.health_changed.emit(next_health.current_health, next_health.max_health)
 
 	if current_health != null:
 		current_health.remove_health_ui()
@@ -265,4 +206,4 @@ func load_next_level() -> void:
 	viewport.remove_child(self)
 	queue_free()
 
-	print("LEVEL 2 LOADED WITH HEALTH AND CHARACTER CARRIED OVER!")
+	print("LEVEL 2 LOADED!")

@@ -125,12 +125,11 @@ func _input(event: InputEvent) -> void:
 	if transitioning:
 		return
 
-	# Check cheat code while on the main menu.
 	if not game_started and not monitor_open:
 		check_cheat_code(event)
 
-	if event is InputEventKey:
-		if event.keycode == KEY_TAB and event.pressed and not event.echo:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_TAB:
 			if monitor_open:
 				close_monitor()
 			else:
@@ -139,21 +138,13 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-	# Mouse wheel controls.
+		if event.keycode == KEY_SPACE and monitor_open:
+			scroll_camera(1)
+			get_viewport().set_input_as_handled()
+			return
+
 	if event is InputEventMouseButton and event.pressed:
-
-		if monitor_open:
-			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-				scroll_camera(-1)
-				get_viewport().set_input_as_handled()
-				return
-
-			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				scroll_camera(1)
-				get_viewport().set_input_as_handled()
-				return
-
-		elif game_started:
+		if not monitor_open and game_started:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				forward_game_zoom(game_zoom_step)
 				get_viewport().set_input_as_handled()
@@ -173,7 +164,6 @@ func _input(event: InputEvent) -> void:
 				main_menu._on_enter_pressed()
 
 			get_viewport().set_input_as_handled()
-
 
 # SECRET CHEAT CODE DETECTION
 func check_cheat_code(event: InputEvent) -> void:
