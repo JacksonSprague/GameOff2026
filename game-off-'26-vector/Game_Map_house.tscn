@@ -258,4 +258,4 @@ stream = SubResource("AudioStreamMP3_d7e5y")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.190268, 0.1140396, 17.23354)
 
 [node name="Parent2" parent="." unique_id=893077878 instance=ExtResource("7_ykp4j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.659522, 0.00016968042, 16.738047)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.626138, 0.00016968042, 13.51048)

@@ -3,11 +3,25 @@
 [ext_resource type="Script" uid="uid://c7t27cpetxwjo" path="res://trash_bag.gd" id="1_m27ip"]
 [ext_resource type="Texture2D" uid="uid://6fa7sa0ppmk7" path="res://Assets/2D assets/trash assets/garbage bag small 1.png" id="2_0eajq"]
 
+[sub_resource type="Gradient" id="Gradient_m27ip"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.004, 0.526)
+colors = PackedColorArray(1, 0.931, 0.53999996, 0.22352941, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_drbsq"]
+gradient = SubResource("Gradient_m27ip")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_6ioyp"]
 radius = 6.0827627
 
 [node name="TrashBag" type="Area2D" unique_id=489627142]
 script = ExtResource("1_m27ip")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=742540710]
+scale = Vector2(1.65625, 1.65625)
+texture = SubResource("GradientTexture2D_drbsq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1017327353]
 texture = ExtResource("2_0eajq")
