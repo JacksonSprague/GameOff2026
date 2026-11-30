@@ -309,7 +309,7 @@ func close_monitor() -> void:
 
 func update_feed_camera() -> void:
 	var selected_camera: Camera3D = security_cameras[current_camera_index]
-
+	
 	feed_camera.global_transform = selected_camera.global_transform
 	feed_camera.fov = selected_camera.fov
 	feed_camera.projection = selected_camera.projection

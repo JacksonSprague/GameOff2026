@@ -24,6 +24,7 @@ shape = SubResource("CapsuleShape3D_rsltu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8827744, 0)
 fov = 60.0
 script = ExtResource("2_h2edv")
+sensitivity = 0.1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2112102754]
 transform = Transform3D(-0.9884896, 0, -0.15128863, 0, 1, 0, 0.15128863, 0, -0.9884896, 0, 1.0860697, 0)

@@ -222,12 +222,13 @@ sources/2 = SubResource("TileSetAtlasSource_d134j")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkuwg"]
 size = Vector2(2420, 136)
 
-[node name="MainMenu2D" type="Node2D" unique_id=1140625555]
+[node name="MainMenu2D" type="Node2D" unique_id=1140625555 node_paths=PackedStringArray("spawn_point")]
 script = ExtResource("1_gkuwg")
 next_level_path = "uid://de6qffmv80llj"
 complete_font_size = 64
 restart_font_size = 36
 pixel_font = ExtResource("3_dh32f")
+spawn_point = NodePath("RespawnPoint")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=2079718483]
 scroll_offset = Vector2(-492, 846)

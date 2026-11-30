@@ -68,9 +68,13 @@ func _input(event):
 
 # Updates mouselook and movement every frame
 func _process(delta):
-	Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	_update_mouselook()
-	_update_movement(delta)
+	if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
+		_update_mouselook()
+		_update_movement(delta)
+	if Input.is_action_just_pressed("escape"):
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	if Input.is_action_just_pressed("Click"):
+		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 # Updates camera movement
 func _update_movement(delta):

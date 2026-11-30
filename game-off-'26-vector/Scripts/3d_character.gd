@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name PLAYER
 
 @export_group("Mouse Settings")
 @export var mouse_sensitivity: float = 0.005

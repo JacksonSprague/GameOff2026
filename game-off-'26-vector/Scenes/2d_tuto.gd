@@ -9,7 +9,7 @@ extends Node2D
 @export var restart_font_size: int = 18
 @export var pixel_font: Font
 
-@onready var spawn_point: Marker2D = $pawnPoint
+@export var spawn_point: Marker2D 
 
 var tutorial_complete := false
 var loading_level := false

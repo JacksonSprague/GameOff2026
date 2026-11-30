@@ -4674,3 +4674,11 @@ light_color = Color(1, 0.7, 0.7, 1)
 light_energy = 0.272
 light_size = 8.0
 omni_range = 15.647
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1425370911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5028622, 0)
+layers = 439807
+aabb = AABB(-0.49726856, -1.3901584, -0.4866234, 0.9945371, 2.7803168, 0.9732468)
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]
