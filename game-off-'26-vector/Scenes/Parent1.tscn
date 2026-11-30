@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://7sppf737n4dp"]
+
+[ext_resource type="Script" uid="uid://4eiptfcwrhcy" path="res://Scenes/parent_1.gd" id="1_m4gli"]
+[ext_resource type="PackedScene" uid="uid://dqethjac8xylv" path="res://Parents/Ch22_nonPBR.fbx" id="2_m4gli"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsltu"]
+radius = 0.45458984
+height = 2.8017578
+
+[node name="3D Character" type="CharacterBody3D" unique_id=1759237497]
+script = ExtResource("1_m4gli")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=369496733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3979226, 0)
+shape = SubResource("CapsuleShape3D_rsltu")
+
+[node name="Ch22_nonPBR" parent="." unique_id=2066991245 instance=ExtResource("2_m4gli")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.13259971, 0)

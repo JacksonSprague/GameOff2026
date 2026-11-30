@@ -23,6 +23,7 @@ config/icon="res://BadIdeas/Idea 1/icon.svg"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=2
 window/subwindows/embed_subwindows=false
 window/stretch/mode="canvas_items"
 
