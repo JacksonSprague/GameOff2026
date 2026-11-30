@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cpq0gljh7scga" path="res://Assets/3d Models/House1.0/Game_House(1.0).glb" id="5_d7e5y"]
 [ext_resource type="PackedScene" uid="uid://neswvivs6ga5" path="res://Scenes/Camera Scenes/CameraUI.tscn" id="6_rbtn2"]
 [ext_resource type="PackedScene" uid="uid://7sppf737n4dp" path="res://Scenes/Parent1.tscn" id="6_ykp4j"]
+[ext_resource type="PackedScene" uid="uid://dck5ahogwoyhd" path="res://Scenes/Parent2.tscn" id="7_ykp4j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_metfq"]
 
@@ -37,6 +38,8 @@ size = Vector3(2.042633, 0.16741943, 1.2012329)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ct5bu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7e5y"]
+albedo_color = Color(0.29586652, 0.2958665, 0.2958665, 1)
+metallic_specular = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_drbsq"]
 material = SubResource("StandardMaterial3D_d7e5y")
@@ -245,12 +248,14 @@ cull_mask = 1
 [node name="CameraUI" parent="CameraMonitor/SecurityViewport" unique_id=126193551 instance=ExtResource("6_rbtn2")]
 
 [node name="Roof" type="MeshInstance3D" parent="." unique_id=1044434009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25317574, 4.393241, 13.273953)
-visible = false
+transform = Transform3D(0.9980151, 0, 0, 0, 0.9980151, 0, 0, 0, 0.9980151, 0.25317574, 4.393241, 13.273953)
 mesh = SubResource("BoxMesh_drbsq")
 
 [node name="CheatSound" type="AudioStreamPlayer" parent="." unique_id=471014650]
 stream = SubResource("AudioStreamMP3_d7e5y")
 
-[node name="3D Character2" parent="." unique_id=1759237497 instance=ExtResource("6_ykp4j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22500849, 0.1140396, 13.524474)
+[node name="Parent 1" parent="." unique_id=1759237497 instance=ExtResource("6_ykp4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.190268, 0.1140396, 17.23354)
+
+[node name="Parent2" parent="." unique_id=893077878 instance=ExtResource("7_ykp4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.659522, 0.00016968042, 16.738047)
