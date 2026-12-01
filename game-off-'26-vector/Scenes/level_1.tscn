@@ -228,7 +228,6 @@ data = PackedByteArray("SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 
 [node name="Level1" type="Node2D" unique_id=154868023 groups=["level_manager"]]
 script = ExtResource("1_6ioyp")
-counter_font_size = 36
 next_level_path = "uid://5iiackqgng6f"
 
 [node name="Background" type="Parallax2D" parent="." unique_id=534539179]
@@ -427,7 +426,6 @@ position = Vector2(-323, 325)
 scale = Vector2(3.77, 3.77)
 
 [node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("8_oovug")]
-visible = true
 position = Vector2(123.99997, 530)
 scale = Vector2(0.73, 0.73)
 minimum_leap_horizontal = 150.0

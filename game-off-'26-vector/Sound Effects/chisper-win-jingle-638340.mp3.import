@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b2s1x655l4d1r"
+path="res://.godot/imported/chisper-win-jingle-638340.mp3-0e1619533b045aef902cc48403329b23.mp3str"
+
+[deps]
+
+source_file="res://Sound Effects/chisper-win-jingle-638340.mp3"
+dest_files=["res://.godot/imported/chisper-win-jingle-638340.mp3-0e1619533b045aef902cc48403329b23.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
