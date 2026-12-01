@@ -45,6 +45,19 @@ size = Vector3(2.042633, 0.16741943, 1.2012329)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ct5bu"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stlkd"]
+emission_enabled = true
+emission = Color(0.021014344, 0.5399932, 2.8878452e-07, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qijxf"]
+material = SubResource("StandardMaterial3D_stlkd")
+size = Vector2(1.33, 0.12)
+center_offset = Vector3(0.67, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_drbsq"]
+size = Vector2(1.33, 0.12)
+center_offset = Vector3(0.67, 0, 0)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7e5y"]
 albedo_color = Color(0.29586652, 0.2958665, 0.2958665, 1)
 metallic_specular = 0.0
@@ -131,7 +144,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00682202, 0.011986852, 4.56
 transform = Transform3D(0.7140624, 0.1456886, -0.68475515, -0.0018756762, 0.9785018, 0.20623016, 0.7000795, -0.1459768, 0.6989845, -4.4795594, 3.45123, 20.423903)
 
 [node name="DiningRoomCamera" type="Camera3D" parent="SecurityCameras" unique_id=732880609]
-transform = Transform3D(0.690198, -0.14796567, 0.70833105, -0.0018756659, 0.97850174, 0.20623016, -0.72361815, -0.14366823, 0.6750824, 16.00132, 3.45123, 31.563143)
+transform = Transform3D(-0.7354875, 0.21132213, -0.6437398, 0.029950954, 0.9593277, 0.28070122, 0.676876, 0.18717167, -0.7119028, 6.552811, 3.0277603, 23.272259)
 
 [node name="KitchenCamera" type="Camera3D" parent="SecurityCameras" unique_id=2074179600]
 transform = Transform3D(0.43857643, 0.24108694, -0.8657527, -0.010334123, 0.9646348, 0.26338762, 0.89863443, -0.10656881, 0.42555746, 7.6823463, 3.5603352, 21.95805)
@@ -161,8 +174,23 @@ cull_mask = 1
 
 [node name="CameraUI" parent="CameraMonitor/SecurityViewport" unique_id=126193551 instance=ExtResource("6_rbtn2")]
 
+[node name="GameTimer" type="Label3D" parent="CameraMonitor" unique_id=1850136796]
+transform = Transform3D(-0.16, 0, -1.3987644e-08, 0, 0.16, 0, 1.3987644e-08, 0, -0.16, 0.59200454, 2.177641, 5.713214)
+visible = false
+text = "Game Timeout:"
+outline_size = 18
+
+[node name="game_timer_indicator" type="MeshInstance3D" parent="CameraMonitor/GameTimer" unique_id=2065150918]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.59299004, -0.18095374, 0.0030219476)
+mesh = SubResource("PlaneMesh_qijxf")
+
+[node name="game_timer_indicator_back" type="MeshInstance3D" parent="CameraMonitor/GameTimer" unique_id=1060688324]
+transform = Transform3D(1.01, 0, 0, 0, -4.502273e-08, -1.15, 0, 1.03, -5.0268095e-08, -0.5975576, -0.18095374, -7.909736e-09)
+mesh = SubResource("PlaneMesh_drbsq")
+
 [node name="Roof" type="MeshInstance3D" parent="." unique_id=1044434009]
 transform = Transform3D(0.9980151, 0, 0, 0, 0.9980151, 0, 0, 0, 0.9980151, 0.25317574, 4.393241, 13.273953)
+visible = false
 mesh = SubResource("BoxMesh_drbsq")
 
 [node name="Parent 1" parent="." unique_id=1759237497 node_paths=PackedStringArray("player", "GAME", "current_location") instance=ExtResource("6_ykp4j")]
@@ -465,3 +493,7 @@ volume_db = -9.0
 panning_strength = 6.0
 
 [node name="Game_House(1_0)" parent="." unique_id=1443319024 instance=ExtResource("9_1w0k5")]
+
+[node name="AwayTick" type="Timer" parent="." unique_id=648328100]
+
+[connection signal="timeout" from="AwayTick" to="." method="_on_away_tick_timeout"]

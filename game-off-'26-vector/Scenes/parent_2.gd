@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Debug"):
 		anim_swap()
 		
-	if GAME.in_game==false:
+	if GAME.parents_can_move==false:
 		move.paused=true
 	else:
 		move.paused=false
@@ -76,5 +76,5 @@ func move_location ():
 func _on_move_timeout() -> void:
 	anim_swap()
 	move_location()
-	move.wait_time=randf_range(2,13)
+	move.wait_time=randf_range(2,9)
 	move.start()

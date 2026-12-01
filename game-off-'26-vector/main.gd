@@ -5,10 +5,16 @@ class_name MainGame
 const SCREEN_GAME := 0
 const SCREEN_CAMERA := 1
 const SCREEN_HOMEWORK := 2
+@onready var game_timer: Label3D = $CameraMonitor/GameTimer
+@onready var game_timer_indicator: MeshInstance3D = $CameraMonitor/GameTimer/game_timer_indicator
+@onready var away_tick: Timer = $AwayTick
 
 var in_game: bool = false
+var parents_can_move = false
 var current_screen_mode: int = SCREEN_GAME
 
+var  game_timeout_countdown_max = 15.0
+var  game_timeout_countdown = 15.0
 @export var player_ref: PLAYER
 
 @onready var click: AudioStreamPlayer3D = $Click
@@ -92,7 +98,7 @@ var secret_character_unlocked: bool = false
 
 func _ready() -> void:
 	away_time_left = away_timer_seconds
-
+	game_timeout_countdown=game_timeout_countdown_max
 	game_viewport.size = Vector2i(1920, 1080)
 	security_viewport.size = Vector2i(1920, 1080)
 
@@ -101,7 +107,7 @@ func _ready() -> void:
 	security_viewport.world_3d = get_viewport().world_3d
 
 	create_homework_viewport()
-	create_away_timer_ui()
+
 
 	cam_music.playing = true
 	game_music.playing = true
@@ -152,130 +158,15 @@ func _ready() -> void:
 
 	update_feed_camera()
 	update_camera_indicators()
-	update_away_timer_display()
+
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _process(delta: float) -> void:
-	if timeout_triggered:
-		return
-
-	if current_screen_mode == SCREEN_GAME and game_safe_timer_active:
-		game_safe_time_left -= delta
-
-		if game_safe_time_left <= 0.0:
-			game_safe_time_left = 0.0
-			game_safe_timer_active = false
-			away_time_left = away_timer_seconds
-			update_away_timer_display()
-
-	if away_timer_active:
-		away_time_left -= delta
-		away_time_left = maxf(away_time_left, 0.0)
-
-		update_away_timer_display()
-
-		if away_time_left <= 0.0:
-			_on_away_timer_timeout()
+	game_timer_indicator.scale.x=(game_timeout_countdown / game_timeout_countdown_max)
 
 
-func create_away_timer_ui() -> void:
-	var camera_layer := CanvasLayer.new()
-	camera_layer.name = "AwayTimerLayer"
-	camera_layer.layer = 110
-	security_viewport.add_child(camera_layer)
-
-	camera_timer_label = Label.new()
-	camera_timer_label.name = "AwayTimer"
-	camera_timer_label.anchor_left = 1.0
-	camera_timer_label.anchor_right = 0.2
-	camera_timer_label.anchor_top = -0.0
-	camera_timer_label.anchor_bottom = 0.0
-	camera_timer_label.offset_left = -260
-	camera_timer_label.offset_right = -25
-	camera_timer_label.offset_top = -0.0
-	camera_timer_label.offset_bottom = 0.0
-	camera_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	camera_timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	camera_timer_label.add_theme_font_size_override("font_size", 80)
-	camera_timer_label.add_theme_color_override("font_color", Color.WHITE)
-	camera_timer_label.add_theme_color_override("font_shadow_color", Color.BLACK)
-	camera_timer_label.add_theme_constant_override("shadow_offset_x", 3)
-	camera_timer_label.add_theme_constant_override("shadow_offset_y", 3)
-	camera_layer.add_child(camera_timer_label)
-
-	var homework_layer := CanvasLayer.new()
-	homework_layer.name = "AwayTimerLayer"
-	homework_layer.layer = 110
-	homework_viewport.add_child(homework_layer)
-
-	homework_timer_label = Label.new()
-	homework_timer_label.name = "AwayTimer"
-	homework_timer_label.anchor_left = 1.0
-	homework_timer_label.anchor_right = 0.2
-	homework_timer_label.anchor_top = -0.0
-	homework_timer_label.anchor_bottom = 0.0
-	homework_timer_label.offset_left = -260
-	homework_timer_label.offset_right = -25
-	homework_timer_label.offset_top = -0.0
-	homework_timer_label.offset_bottom = 0.0
-	homework_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	homework_timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	homework_timer_label.add_theme_font_size_override("font_size", 80)
-	homework_timer_label.add_theme_color_override("font_color", Color.WHITE)
-	homework_timer_label.add_theme_color_override("font_shadow_color", Color.BLACK)
-	homework_timer_label.add_theme_constant_override("shadow_offset_x", 3)
-	homework_timer_label.add_theme_constant_override("shadow_offset_y", 3)
-	homework_layer.add_child(homework_timer_label)
-
-
-func update_away_timer_display() -> void:
-	var timer_text := "TIME: " + str(ceili(away_time_left))
-
-	if is_instance_valid(camera_timer_label):
-		camera_timer_label.text = timer_text
-
-	if is_instance_valid(homework_timer_label):
-		homework_timer_label.text = timer_text
-
-
-func start_away_timer() -> void:
-	if away_timer_active or timeout_triggered:
-		return
-
-	away_timer_active = true
-	update_away_timer_display()
-
-
-func pause_away_timer() -> void:
-	away_timer_active = false
-
-
-func begin_game_safe_period() -> void:
-	away_timer_active = false
-	game_safe_time_left = game_safe_time
-	game_safe_timer_active = true
-
-
-func cancel_game_safe_period() -> void:
-	game_safe_timer_active = false
-	game_safe_time_left = 0.0
-
-
-func _on_away_timer_timeout() -> void:
-	if timeout_triggered:
-		return
-
-	timeout_triggered = true
-	away_timer_active = false
-	game_safe_timer_active = false
-
-	if timeout_scene == null:
-		push_error("No Timeout Scene assigned in the MainGame Inspector!")
-		return
-
-	get_tree().change_scene_to_packed(timeout_scene)
 
 
 func create_homework_viewport() -> void:
@@ -398,6 +289,7 @@ func _input(event: InputEvent) -> void:
 				game_music.stream_paused = false
 				game_started = true
 				in_game = true
+				parents_can_move = true
 				main_menu._on_enter_pressed()
 
 			get_viewport().set_input_as_handled()
@@ -416,14 +308,11 @@ func set_screen_mode(mode: int) -> void:
 		return
 
 	if mode == SCREEN_GAME:
-		cancel_game_safe_period()
-		pause_away_timer()
-		begin_game_safe_period()
+		pass
 	else:
 		if current_screen_mode == SCREEN_GAME:
-			cancel_game_safe_period()
+			pass
 
-		start_away_timer()
 
 	current_screen_mode = mode
 
@@ -437,15 +326,22 @@ func set_screen_mode(mode: int) -> void:
 	var target_texture: Texture2D
 
 	if mode == SCREEN_GAME:
+		parents_can_move = true
 		target_texture = game_viewport.get_texture()
-
+		game_timer.visible=false
+		game_timer_indicator.visible=false
+		away_tick.stop()
+		game_timeout_countdown=game_timeout_countdown_max
 		game_music.stream_paused = false
 		cam_music.stream_paused = true
 		cam_static_long.stream_paused = true
 
 	elif mode == SCREEN_CAMERA:
 		target_texture = security_viewport.get_texture()
-
+		parents_can_move = false
+		game_timer.visible=true
+		game_timer_indicator.visible=true
+		away_tick.start()
 		game_music.stream_paused = true
 		cam_music.stream_paused = false
 		cam_static_long.stream_paused = false
@@ -454,8 +350,10 @@ func set_screen_mode(mode: int) -> void:
 		update_camera_indicators()
 
 	elif mode == SCREEN_HOMEWORK:
+		parents_can_move = true
 		target_texture = homework_viewport.get_texture()
-
+		game_timer.visible=true
+		game_timer_indicator.visible=true
 		game_music.stream_paused = true
 		cam_music.stream_paused = true
 		cam_static_long.stream_paused = true
@@ -572,10 +470,12 @@ func scroll_camera(direction: int) -> void:
 
 func open_monitor() -> void:
 	set_screen_mode(SCREEN_CAMERA)
+	parents_can_move = false
 
 
 func close_monitor() -> void:
 	set_screen_mode(SCREEN_GAME)
+	parents_can_move = true
 
 
 func update_feed_camera() -> void:
@@ -601,6 +501,7 @@ func switch_camera(index: int) -> void:
 
 	if monitor_open:
 		in_game = true
+		parents_can_move = true
 		static_transition.visible = true
 		static_transition.stop()
 		static_transition.play()
@@ -644,10 +545,12 @@ func slide_to(new_texture: Texture2D, direction: float) -> void:
 func _on_static_finished() -> void:
 	static_transition.visible = false
 	in_game = false
+	parents_can_move = false
 
 
 func caught(parent_ref: CharacterBody3D) -> void:
 	in_game = false
+	parents_can_move = false
 	cam_music.playing = false
 	game_music.playing = false
 	cam_static_long.playing = false
@@ -674,3 +577,14 @@ func caught(parent_ref: CharacterBody3D) -> void:
 		1.0,
 		0.3
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func game_timeout():
+	# call Jimothee Death function
+	pass
+
+func _on_away_tick_timeout() -> void:
+	if game_timeout_countdown > 0: 
+		game_timeout_countdown-=1
+	else:
+		game_timeout_countdown=0
+		game_timeout()
