@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://p0dx3pdfx6wr" path="res://Assets/3d Models/House1.0/game_house(1_0).res" id="9_1w0k5"]
 [ext_resource type="AudioStream" uid="uid://cjvrd7f2pkvup" path="res://Assets/3d Models/House1.0/new_audio_stream_mp_32.res" id="9_a0qel"]
 [ext_resource type="AudioStream" uid="uid://b5nu1k631yd74" path="res://Assets/3d Models/House1.0/new_audio_stream_wav2.res" id="10_vc8et"]
+[ext_resource type="AudioStream" uid="uid://duq5kii2r4ikd" path="res://Assets/3d Models/House1.0/new_audio_stream_mp_3g.res" id="11_qijxf"]
 [ext_resource type="AudioStream" uid="uid://hlixqf324jvd" path="res://Assets/3d Models/House1.0/new_audio_stream_wav1.res" id="11_stlkd"]
 [ext_resource type="AudioStream" uid="uid://cr03vt40lstdi" path="res://Assets/3d Models/House1.0/new_audio_stream_wav4.res" id="12_a0qel"]
 [ext_resource type="AudioStream" uid="uid://rehpjm6rcqea" path="res://Assets/3d Models/House1.0/new_audio_stream_8wav.res" id="13_vc8et"]
@@ -28,7 +29,7 @@ ambient_light_color = Color(0.20871013, 0.20871016, 0.20871013, 1)
 tonemap_mode = 2
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_vy7fe"]
-size = Vector2(1.92, 1.08)
+size = Vector2(1.958, 1.102)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_ub7ci"]
 viewport_path = NodePath("SubViewport")
@@ -84,7 +85,7 @@ omni_attenuation = 0.505
 omni_shadow_mode = 0
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=1579373516]
-transform = Transform3D(-0.61085427, 8.908752e-08, -4.116599e-15, 0, -2.5789719e-08, -0.62370485, -9.2236434e-08, -0.59, 2.7263004e-08, 0.123882525, 1.9323592, 5.71593)
+transform = Transform3D(-0.61085427, 8.908752e-08, -4.116599e-15, 0, -2.5789719e-08, -0.62370485, -9.2236434e-08, -0.59, 2.7263004e-08, 0.123882525, 1.9323592, 5.718062)
 layers = 2
 mesh = SubResource("PlaneMesh_vy7fe")
 surface_material_override/0 = SubResource("StandardMaterial3D_g50xp")
@@ -135,7 +136,7 @@ transform = Transform3D(0.7140624, 0.1456886, -0.68475515, -0.0018756762, 0.9785
 transform = Transform3D(0.43857643, 0.24108694, -0.8657527, -0.010334123, 0.9646348, 0.26338762, 0.89863443, -0.10656881, 0.42555746, 7.6823463, 3.5603352, 21.95805)
 
 [node name="HallwayCamera" type="Camera3D" parent="SecurityCameras" unique_id=1395329201]
-transform = Transform3D(-0.8098737, 0.17135309, -0.56101936, 0.00515106, 0.95842534, 0.28529745, 0.58658177, 0.22816502, -0.77708596, -9.8158, 3.4259439, 0.175517)
+transform = Transform3D(-0.94274926, -0.090484135, 0.32099292, 0.08101549, 0.8715243, 0.48361325, -0.32351243, 0.48193145, -0.8142983, -7.610448, 3.600716, 0.34079054)
 
 [node name="Ground_collision" type="StaticBody3D" parent="." unique_id=1560295209]
 
@@ -161,7 +162,6 @@ cull_mask = 1
 
 [node name="Roof" type="MeshInstance3D" parent="." unique_id=1044434009]
 transform = Transform3D(0.9980151, 0, 0, 0, 0.9980151, 0, 0, 0, 0.9980151, 0.25317574, 4.393241, 13.273953)
-visible = false
 mesh = SubResource("BoxMesh_drbsq")
 
 [node name="Parent 1" parent="." unique_id=1759237497 node_paths=PackedStringArray("player", "GAME", "current_location") instance=ExtResource("6_ykp4j")]
@@ -441,7 +441,7 @@ panning_strength = 6.0
 
 [node name="Click" type="AudioStreamPlayer3D" parent="." unique_id=183337485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5.5390897)
-stream = ExtResource("10_vc8et")
+stream = ExtResource("11_qijxf")
 volume_db = -25.0
 panning_strength = 6.0
 

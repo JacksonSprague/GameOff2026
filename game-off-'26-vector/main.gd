@@ -4,6 +4,7 @@ class_name MainGame
 
 var in_game :bool = false
 @export var player_ref : PLAYER
+@onready var click: AudioStreamPlayer3D = $Click
 
 @export var normal_indicator_scale := Vector2(1.0, 1.0)
 @export var selected_indicator_scale := Vector2(1.4, 1.4)
@@ -152,7 +153,7 @@ func _input(event: InputEvent) -> void:
 
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_TAB:
-
+			click.play()
 			if monitor_open:
 				close_monitor()
 				in_game=true
@@ -170,6 +171,7 @@ func _input(event: InputEvent) -> void:
 			return
 
 		if event.keycode == KEY_SPACE and monitor_open:
+			click.play()
 			cam_swap.play()
 			scroll_camera(1)
 			get_viewport().set_input_as_handled()
@@ -188,6 +190,7 @@ func _input(event: InputEvent) -> void:
 				return
 
 	if event.is_action_pressed("ui_accept"):
+		click.play()
 		if not game_started:
 			var main_menu = game_viewport.get_node_or_null("MainMenu2D")
 
@@ -319,7 +322,7 @@ func open_monitor() -> void:
 		1.0
 	)
 
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func close_monitor() -> void:
