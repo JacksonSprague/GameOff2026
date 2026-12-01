@@ -2,12 +2,10 @@
 extends Node3D
 class_name MainGame
 
-var in_game :bool = false
-@export var player_ref : PLAYER
+var in_game: bool = false
+@export var player_ref: PLAYER
 @onready var click: AudioStreamPlayer3D = $Click
 
-@export var normal_indicator_scale := Vector2(1.0, 1.0)
-@export var selected_indicator_scale := Vector2(1.4, 1.4)
 @onready var jumpscare_2: AudioStreamPlayer3D = $JUMPSCARE2
 
 @export_group("Screen Transition")
@@ -32,20 +30,17 @@ var in_game :bool = false
 @onready var camera_ui: Control = $CameraMonitor/SecurityViewport/CameraUI
 @onready var static_transition: VideoStreamPlayer = $CameraMonitor/SecurityViewport/CameraUI/StaticTransition
 
-@onready var living_room_indicator: AnimatedSprite2D = $CameraMonitor/SecurityViewport/CameraUI/LivingRoomIndicator
-@onready var kitchen_indicator: AnimatedSprite2D = $CameraMonitor/SecurityViewport/CameraUI/KitchenIndicator
-@onready var hallway_indicator: AnimatedSprite2D = $CameraMonitor/SecurityViewport/CameraUI/HallwayIndicator
-
 @onready var camera1: TextureButton = $CameraMonitor/SecurityViewport/CameraUI/Camera1
 @onready var camera2: TextureButton = $CameraMonitor/SecurityViewport/CameraUI/Camera2
 
 @onready var security_cameras: Array[Camera3D] = [
 	$SecurityCameras/LivingRoomCamera,
 	$SecurityCameras/KitchenCamera,
-	$SecurityCameras/HallwayCamera
+	$SecurityCameras/HallwayCamera,
+	$SecurityCameras/DiningRoomCamera
 ]
 
-var camera_indicators: Array[AnimatedSprite2D] = []
+var camera_indicators: Array[Label] = []
 
 var current_camera_index: int = 0
 var monitor_open: bool = false
@@ -55,7 +50,6 @@ var transitioning: bool = false
 var screen_material: ShaderMaterial
 var current_screen_texture: Texture2D
 
-# SECRET CHEAT CODE
 var cheat_sequence: Array[Key] = [
 	KEY_UP,
 	KEY_UP,
@@ -78,22 +72,23 @@ func _ready() -> void:
 	game_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.world_3d = get_viewport().world_3d
-	cam_music.playing=true
-	game_music.playing=true
-	cam_static_long.playing=true
+
+	cam_music.playing = true
+	game_music.playing = true
+	cam_static_long.playing = true
+
 	var timer = Timer.new()
 	timer.wait_time = 0.1
 	timer.one_shot = true
 	add_child(timer)
 	timer.start()
 	await timer.timeout
-	cam_music.stream_paused=true
-	game_music.stream_paused=true
-	cam_static_long.stream_paused=true
 
-	var transition_shader := load(
-        "res://monitor_transition.gdshader"
-	) as Shader
+	cam_music.stream_paused = true
+	game_music.stream_paused = true
+	cam_static_long.stream_paused = true
+
+	var transition_shader := load("res://monitor_transition.gdshader") as Shader
 
 	if transition_shader == null:
 		push_error("Could not load monitor_transition.gdshader!")
@@ -106,34 +101,21 @@ func _ready() -> void:
 
 	current_screen_texture = game_viewport.get_texture()
 
-	screen_material.set_shader_parameter(
-		"old_screen", current_screen_texture
-	)
-	screen_material.set_shader_parameter(
-		"new_screen", current_screen_texture
-	)
+	screen_material.set_shader_parameter("old_screen", current_screen_texture)
+	screen_material.set_shader_parameter("new_screen", current_screen_texture)
 	screen_material.set_shader_parameter("progress", 1.0)
 	screen_material.set_shader_parameter("direction", 1.0)
 
 	camera1.pressed.connect(func(): switch_camera(0))
 	camera2.pressed.connect(func(): switch_camera(1))
 
-	camera_indicators = [
-		living_room_indicator,
-		kitchen_indicator,
-		hallway_indicator
-	]
-
-	for indicator in camera_indicators:
-		indicator.play("default")
+	create_camera_indicator_ui()
 
 	camera_ui.visible = false
 
 	static_transition.visible = false
 	static_transition.expand = true
-	static_transition.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	static_transition.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	static_transition.z_index = 100
 
 	static_transition.finished.connect(_on_static_finished)
@@ -142,6 +124,54 @@ func _ready() -> void:
 	update_camera_indicators()
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+
+func create_camera_indicator_ui() -> void:
+	var panel := PanelContainer.new()
+	panel.name = "CameraIndicatorPanel"
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_top = 0.0
+	panel.anchor_bottom = 0.0
+	panel.offset_left = -400
+	panel.offset_right = 400
+	panel.offset_top = 25
+	panel.offset_bottom = 90
+
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.02, 0.02, 0.02, 0.85)
+	panel_style.border_color = Color(0.4, 0.4, 0.4, 0.8)
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(6)
+	panel.add_theme_stylebox_override("panel", panel_style)
+
+	camera_ui.add_child(panel)
+
+	var container := HBoxContainer.new()
+	container.alignment = BoxContainer.ALIGNMENT_CENTER
+	container.add_theme_constant_override("separation", 25)
+	panel.add_child(container)
+
+	var camera_names := [
+		"LIVING ROOM",
+		"KITCHEN",
+		"HALLWAY",
+		"DINING ROOM"
+	]
+
+	for camera_name in camera_names:
+		var indicator := Label.new()
+		indicator.text = "● " + camera_name
+		indicator.add_theme_font_size_override("font_size", 20)
+		indicator.add_theme_color_override("font_color", Color.GRAY)
+		indicator.add_theme_color_override("font_shadow_color", Color.BLACK)
+		indicator.add_theme_constant_override("shadow_offset_x", 2)
+		indicator.add_theme_constant_override("shadow_offset_y", 2)
+
+		container.add_child(indicator)
+		camera_indicators.append(indicator)
+
 
 
 func _input(event: InputEvent) -> void:
@@ -154,18 +184,19 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_TAB:
 			click.play()
+
 			if monitor_open:
 				close_monitor()
-				in_game=true
-				game_music.stream_paused=false
-				cam_static_long.stream_paused=true
-				cam_music.stream_paused=true
+				in_game = true
+				game_music.stream_paused = false
+				cam_static_long.stream_paused = true
+				cam_music.stream_paused = true
 			else:
 				open_monitor()
-				in_game=false
-				game_music.stream_paused=true
-				cam_static_long.stream_paused=false
-				cam_music.stream_paused=false
+				in_game = false
+				game_music.stream_paused = true
+				cam_static_long.stream_paused = false
+				cam_music.stream_paused = false
 
 			get_viewport().set_input_as_handled()
 			return
@@ -191,18 +222,19 @@ func _input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("ui_accept"):
 		click.play()
+
 		if not game_started:
 			var main_menu = game_viewport.get_node_or_null("MainMenu2D")
 
 			if main_menu != null:
-				game_music.stream_paused=false
+				game_music.stream_paused = false
 				game_started = true
-				in_game=true
+				in_game = true
 				main_menu._on_enter_pressed()
 
 			get_viewport().set_input_as_handled()
 
-# SECRET CHEAT CODE DETECTION
+
 func check_cheat_code(event: InputEvent) -> void:
 	if not event is InputEventKey:
 		return
@@ -240,7 +272,6 @@ func check_cheat_code(event: InputEvent) -> void:
 		print("SECRET CHARACTER UNLOCKED!")
 
 
-# CHEAT CODE NOTIFICATION
 func show_cheat_notification() -> void:
 	var canvas := CanvasLayer.new()
 	canvas.name = "CheatNotification"
@@ -272,11 +303,7 @@ func show_cheat_notification() -> void:
 
 
 func forward_game_zoom(amount: float) -> void:
-	var game_camera = game_viewport.find_child(
-		"Camera2D",
-		true,
-		false
-	)
+	var game_camera = game_viewport.find_child("Camera2D", true, false)
 
 	if game_camera == null:
 		push_warning("Could not find Camera2D inside GameViewport!")
@@ -291,9 +318,9 @@ func forward_game_zoom(amount: float) -> void:
 func update_camera_indicators() -> void:
 	for i in range(camera_indicators.size()):
 		if i == current_camera_index:
-			camera_indicators[i].scale = selected_indicator_scale
+			camera_indicators[i].add_theme_color_override("font_color", Color.YELLOW)
 		else:
-			camera_indicators[i].scale = normal_indicator_scale
+			camera_indicators[i].add_theme_color_override("font_color", Color.GRAY)
 
 
 func scroll_camera(direction: int) -> void:
@@ -322,8 +349,6 @@ func open_monitor() -> void:
 		1.0
 	)
 
-	#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
 
 func close_monitor() -> void:
 	if transitioning:
@@ -346,7 +371,7 @@ func close_monitor() -> void:
 
 func update_feed_camera() -> void:
 	var selected_camera: Camera3D = security_cameras[current_camera_index]
-	
+
 	feed_camera.global_transform = selected_camera.global_transform
 	feed_camera.fov = selected_camera.fov
 	feed_camera.projection = selected_camera.projection
@@ -366,7 +391,7 @@ func switch_camera(index: int) -> void:
 	update_feed_camera()
 
 	if monitor_open:
-		in_game=true
+		in_game = true
 		static_transition.visible = true
 		static_transition.stop()
 		static_transition.play()
@@ -378,25 +403,10 @@ func slide_to(new_texture: Texture2D, direction: float) -> void:
 
 	transitioning = true
 
-	screen_material.set_shader_parameter(
-		"old_screen",
-		current_screen_texture
-	)
-
-	screen_material.set_shader_parameter(
-		"new_screen",
-		new_texture
-	)
-
-	screen_material.set_shader_parameter(
-		"direction",
-		direction
-	)
-
-	screen_material.set_shader_parameter(
-		"progress",
-		0.0
-	)
+	screen_material.set_shader_parameter("old_screen", current_screen_texture)
+	screen_material.set_shader_parameter("new_screen", new_texture)
+	screen_material.set_shader_parameter("direction", direction)
+	screen_material.set_shader_parameter("progress", 0.0)
 
 	var tween := create_tween()
 
@@ -405,10 +415,7 @@ func slide_to(new_texture: Texture2D, direction: float) -> void:
 
 	tween.tween_method(
 		func(value: float):
-			screen_material.set_shader_parameter(
-				"progress",
-				value
-			),
+			screen_material.set_shader_parameter("progress", value),
 		0.0,
 		1.0,
 		slide_duration
@@ -418,36 +425,28 @@ func slide_to(new_texture: Texture2D, direction: float) -> void:
 
 	current_screen_texture = new_texture
 
-	screen_material.set_shader_parameter(
-		"old_screen",
-		current_screen_texture
-	)
-
-	screen_material.set_shader_parameter(
-		"new_screen",
-		current_screen_texture
-	)
-
-	screen_material.set_shader_parameter(
-		"progress",
-		1.0
-	)
+	screen_material.set_shader_parameter("old_screen", current_screen_texture)
+	screen_material.set_shader_parameter("new_screen", current_screen_texture)
+	screen_material.set_shader_parameter("progress", 1.0)
 
 	transitioning = false
 
 
 func _on_static_finished() -> void:
 	static_transition.visible = false
-	in_game=false
+	in_game = false
 
-func caught(parent_ref : CharacterBody3D):
-	in_game=false
-	cam_music.playing=false
-	game_music.playing=false
-	cam_static_long.playing=false
+
+func caught(parent_ref: CharacterBody3D) -> void:
+	in_game = false
+	cam_music.playing = false
+	game_music.playing = false
+	cam_static_long.playing = false
+
 	jumpscare.play()
 	jumpscare_2.play()
-	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	var camera = player_ref.camera
 
@@ -458,6 +457,7 @@ func caught(parent_ref : CharacterBody3D):
 	var target_rotation = camera.global_transform.looking_at(target_position, Vector3.UP).basis.get_rotation_quaternion()
 
 	var tween = create_tween()
+
 	tween.tween_method(
 		func(progress: float):
 			camera.global_basis = Basis(start_rotation.slerp(target_rotation, progress)),

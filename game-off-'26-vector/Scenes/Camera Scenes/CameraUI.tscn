@@ -143,6 +143,7 @@ layout_mode = 0
 mouse_filter = 1
 
 [node name="LivingRoomIndicator" type="AnimatedSprite2D" parent="." unique_id=1843706969]
+visible = false
 position = Vector2(458, 531)
 scale = Vector2(0.21959211, 0.29)
 sprite_frames = SubResource("SpriteFrames_fp8kb")
@@ -150,6 +151,7 @@ autoplay = "default"
 frame_progress = 0.5219829
 
 [node name="KitchenIndicator" type="AnimatedSprite2D" parent="." unique_id=216549349]
+visible = false
 position = Vector2(393, 656)
 scale = Vector2(0.29, 0.29)
 sprite_frames = SubResource("SpriteFrames_1bvlg")
@@ -157,6 +159,7 @@ autoplay = "default"
 frame_progress = 0.4687582
 
 [node name="HallwayIndicator" type="AnimatedSprite2D" parent="." unique_id=632517241]
+visible = false
 position = Vector2(418, 812.99994)
 scale = Vector2(0.29, 0.29)
 sprite_frames = SubResource("SpriteFrames_u045e")

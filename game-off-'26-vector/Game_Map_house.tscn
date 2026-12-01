@@ -61,8 +61,6 @@ data = PackedByteArray("//ugwAAAHQFnQBWcAAwPs+83PWQDM80yxQMGg+hLLlpXp2GYkddZ1znC
 [node name="House" type="Node3D" unique_id=510869077 node_paths=PackedStringArray("player_ref")]
 script = ExtResource("1_d7e5y")
 player_ref = NodePath("3D Character")
-normal_indicator_scale = Vector2(0.5, 1)
-selected_indicator_scale = Vector2(0.7, 0.7)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=94848333]
 transform = Transform3D(0.1511621, -0.985376, 0.07864049, -0.9883696, -0.14932545, 0.028767645, -0.016603708, -0.082074426, -0.9964879, 0, 0, 0)
@@ -131,6 +129,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00682202, 0.011986852, 4.56
 
 [node name="LivingRoomCamera" type="Camera3D" parent="SecurityCameras" unique_id=1370930915]
 transform = Transform3D(0.7140624, 0.1456886, -0.68475515, -0.0018756762, 0.9785018, 0.20623016, 0.7000795, -0.1459768, 0.6989845, -4.4795594, 3.45123, 20.423903)
+
+[node name="DiningRoomCamera" type="Camera3D" parent="SecurityCameras" unique_id=732880609]
+transform = Transform3D(0.690198, -0.14796567, 0.70833105, -0.0018756659, 0.97850174, 0.20623016, -0.72361815, -0.14366823, 0.6750824, 16.00132, 3.45123, 31.563143)
 
 [node name="KitchenCamera" type="Camera3D" parent="SecurityCameras" unique_id=2074179600]
 transform = Transform3D(0.43857643, 0.24108694, -0.8657527, -0.010334123, 0.9646348, 0.26338762, 0.89863443, -0.10656881, 0.42555746, 7.6823463, 3.5603352, 21.95805)
