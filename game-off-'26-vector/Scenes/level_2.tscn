@@ -227,8 +227,8 @@ data = PackedByteArray("SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAA
 
 [node name="Level2" type="Node2D" unique_id=154868023 groups=["level_manager"]]
 script = ExtResource("1_ijtdf")
-total_trash_bags = 10
 counter_font_size = 36
+next_level_path = "uid://dgayxuavidrp2"
 
 [node name="Background" type="Parallax2D" parent="." unique_id=534539179]
 scroll_offset = Vector2(-1332, 420)

@@ -137,7 +137,7 @@ script = ExtResource("5_m1hlb")
 pixel_font = ExtResource("6_oi3e7")
 game_over_font_size = 64
 restart_font_size = 24
-level_one_scene_path = "uid://b2gr2etr1hqm4"
+level_one_scene_path = "uid://de6qffmv80llj"
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=578947030]
 stream = SubResource("AudioStreamMP3_o65cd")
