@@ -6,4 +6,5 @@
 script = ExtResource("1_iwbyd")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1973193340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42219877, 0)
 gizmo_extents = 1.98

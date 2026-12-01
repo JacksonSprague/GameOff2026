@@ -2,16 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bdk7wcvjh7gvq" path="res://Scripts/3d_character.gd" id="1_3217k"]
 [ext_resource type="Script" uid="uid://bkiq7p7rgbe0v" path="res://Scripts/camera_3d.gd" id="2_h2edv"]
-[ext_resource type="Texture2D" uid="uid://ltmkj5n7l7x3" path="res://Screenshot 2026-09-04 182218.png" id="3_5jgl4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rsltu"]
 radius = 0.589844
 height = 2.2285156
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fp8kb"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_104lf"]
-albedo_texture = ExtResource("3_5jgl4")
 
 [node name="3D Character" type="CharacterBody3D" unique_id=1759237497]
 script = ExtResource("1_3217k")
@@ -33,4 +29,3 @@ current = true
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2112102754]
 transform = Transform3D(-0.9884896, 0, -0.15128863, 0, 1, 0, 0.15128863, 0, -0.9884896, 0, 1.0860697, 0)
 mesh = SubResource("CapsuleMesh_fp8kb")
-surface_material_override/0 = SubResource("StandardMaterial3D_104lf")

@@ -35,21 +35,21 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var weight := 1.0 - exp(-smooth_speed * delta)
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		current_rotation_x = lerpf(
+			current_rotation_x,
+			target_rotation_x,
+			weight
+		)
 
-	current_rotation_x = lerpf(
-		current_rotation_x,
-		target_rotation_x,
-		weight
-	)
+		current_rotation_y = lerpf(
+			current_rotation_y,
+			target_rotation_y,
+			weight
+		)
 
-	current_rotation_y = lerpf(
-		current_rotation_y,
-		target_rotation_y,
-		weight
-	)
-
-	rotation.y = current_rotation_y
-	camera.rotation.x = current_rotation_x
+		rotation.y = current_rotation_y
+		camera.rotation.x = current_rotation_x
 
 
 func _physics_process(_delta: float) -> void:

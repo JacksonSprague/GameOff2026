@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dw6aehqhm1vso"
+path="res://.godot/imported/Enzalla - Melodrama - Metallic Screech Jump Scare .wav-0b90ebf1c4b42aeb275ddb5494311b78.sample"
+
+[deps]
+
+source_file="res://Assets/3d Models/House1.0/Enzalla - Melodrama - Metallic Screech Jump Scare .wav"
+dest_files=["res://.godot/imported/Enzalla - Melodrama - Metallic Screech Jump Scare .wav-0b90ebf1c4b42aeb275ddb5494311b78.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

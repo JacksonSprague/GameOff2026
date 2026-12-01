@@ -1,11 +1,17 @@
 
 extends Node3D
+class_name MainGame
+
+var in_game :bool = false
+@export var player_ref : PLAYER
 
 @export var normal_indicator_scale := Vector2(1.0, 1.0)
 @export var selected_indicator_scale := Vector2(1.4, 1.4)
+@onready var jumpscare_2: AudioStreamPlayer3D = $JUMPSCARE2
 
 @export_group("Screen Transition")
 @export var slide_duration: float = 0.4
+@onready var jumpscare: AudioStreamPlayer3D = $JUMPSCARE
 
 @export_group("Game Camera Zoom")
 @export var game_zoom_step: float = 0.2
@@ -149,11 +155,13 @@ func _input(event: InputEvent) -> void:
 
 			if monitor_open:
 				close_monitor()
+				in_game=true
 				game_music.stream_paused=false
 				cam_static_long.stream_paused=true
 				cam_music.stream_paused=true
 			else:
 				open_monitor()
+				in_game=false
 				game_music.stream_paused=true
 				cam_static_long.stream_paused=false
 				cam_music.stream_paused=false
@@ -186,6 +194,7 @@ func _input(event: InputEvent) -> void:
 			if main_menu != null:
 				game_music.stream_paused=false
 				game_started = true
+				in_game=true
 				main_menu._on_enter_pressed()
 
 			get_viewport().set_input_as_handled()
@@ -354,6 +363,7 @@ func switch_camera(index: int) -> void:
 	update_feed_camera()
 
 	if monitor_open:
+		in_game=true
 		static_transition.visible = true
 		static_transition.stop()
 		static_transition.play()
@@ -425,3 +435,30 @@ func slide_to(new_texture: Texture2D, direction: float) -> void:
 
 func _on_static_finished() -> void:
 	static_transition.visible = false
+	in_game=false
+
+func caught(parent_ref : CharacterBody3D):
+	in_game=false
+	cam_music.playing=false
+	game_music.playing=false
+	cam_static_long.playing=false
+	jumpscare.play()
+	jumpscare_2.play()
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+
+	var camera = player_ref.camera
+
+	var target_position = parent_ref.global_position
+	target_position.y += 2.0
+
+	var start_rotation = camera.global_basis.get_rotation_quaternion()
+	var target_rotation = camera.global_transform.looking_at(target_position, Vector3.UP).basis.get_rotation_quaternion()
+
+	var tween = create_tween()
+	tween.tween_method(
+		func(progress: float):
+			camera.global_basis = Basis(start_rotation.slerp(target_rotation, progress)),
+		0.0,
+		1.0,
+		0.3
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

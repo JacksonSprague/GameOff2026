@@ -1,12 +1,17 @@
 extends CharacterBody3D
+
 @onready var _3d_character: CharacterBody3D = $"."
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var player: PLAYER
-@export var cam_1: Camera3D
+@export var GAME : MainGame
+@onready var move: Timer = $Move
+
+@export var current_location : ParentLocation
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+var started = false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -16,7 +21,20 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Debug"):
 		anim_swap()
 		
-	print(is_visible_to_camera(cam_1))
+	if GAME.in_game==false:
+		move.paused=true
+	else:
+		move.paused=false
+		if started == false:
+			move.start()
+			started=true
+	
+	if current_location.name=="ParentLocation9" or current_location.name=="ParentLocation22" or current_location.name=="ParentLocation23":
+		var target:Vector3 =player.global_position
+		look_at(target)
+		rotate_y(deg_to_rad(180))
+		if GAME.in_game==true:
+			GAME.caught(self)
 
 	move_and_slide()
 
@@ -45,30 +63,18 @@ func anim_swap():
 		animation_player.play("mixamo_com_004")
 	if random_swap == 10:
 		animation_player.play("mixamo_com_005")
+		
+func move_location ():
+	var random_pick = randf()
+	if random_pick > 0.3:
+		global_position=current_location.right_location.global_position
+		current_location=current_location.right_location
+	else:
+		global_position=current_location.left_location.global_position
+		current_location=current_location.left_location
 
-func is_visible_to_camera(camera: Camera3D) -> bool:
-	# Is the enemy within the camera's view?
-	if not camera.is_position_in_frustum(global_position):
-		return false
-
-	# Is something blocking the camera's view?
-	var space_state = get_world_3d().direct_space_state
-
-	var query = PhysicsRayQueryParameters3D.create(
-		camera.global_position,
-		global_position
-	)
-
-	query.exclude = [self]
-
-	var result = space_state.intersect_ray(query)
-
-	# No obstacle between camera and enemy
-	return result.is_empty()
-
-func _on_visible_on_screen_notifier_3d_screen_entered() -> void:
-	print("visible")
-
-
-func _on_visible_on_screen_notifier_3d_screen_exited() -> void:
-	print("invisible")
+func _on_move_timeout() -> void:
+	anim_swap()
+	move_location()
+	move.wait_time=randf_range(2,13)
+	move.start()
