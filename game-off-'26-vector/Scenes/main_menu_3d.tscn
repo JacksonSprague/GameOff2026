@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bejrwlqo8ewyh"]
+
+[ext_resource type="Script" uid="uid://d1q1litajkb0k" path="res://Scenes/main_menu_3d.gd" id="1_7r6kj"]
+[ext_resource type="FontFile" uid="uid://prxlrbucj8xa" path="res://Fonts/PressStart2P-Regular.ttf" id="1_sq4vd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_taomt"]
+size = Vector3(6.1568604, 0.09814453, 5.111267)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6m03c"]
+size = Vector3(1, 2.9438477, 1)
+
+[sub_resource type="Theme" id="Theme_taomt"]
+default_font = ExtResource("1_sq4vd")
+default_font_size = 149
+
+[node name="MainMenu3D" type="Node3D" unique_id=98198183]
+script = ExtResource("1_7r6kj")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1098859223]
+transform = Transform3D(0.8575946, -0.1258918, -0.4986811, 0.030862985, 0.98043025, -0.19443326, 0.51339954, 0.1513541, 0.84469694, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1003357946]
+transform = Transform3D(3.5241916, 0, 0, 0, 1, 0, 0, 0, 3.7361493, 6.2958207, -0.45092773, -6.302764)
+mesh = SubResource("BoxMesh_taomt")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1772641329]
+transform = Transform3D(3.5241916, 0, 0, 0, 1, 0, 0, 0, 3.7361493, 5.907557, 1.0418178, -6.3159523)
+mesh = SubResource("BoxMesh_6m03c")
+
+[node name="UI" type="Node3D" parent="." unique_id=1989439637]
+
+[node name="Control" type="Control" parent="UI" unique_id=1173295212]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 171.0
+offset_top = 280.0
+offset_right = 211.0
+offset_bottom = 320.0
+
+[node name="StartButton" type="Button" parent="UI/Control" unique_id=1543751006]
+layout_mode = 0
+offset_left = -52.85
+offset_right = 700.15
+offset_bottom = 157.0
+theme = SubResource("Theme_taomt")
+text = "Start"
+
+[node name="StartButton2" type="Button" parent="UI/Control" unique_id=1174616280]
+layout_mode = 0
+offset_top = 334.0
+offset_right = 604.0
+offset_bottom = 491.0
+theme = SubResource("Theme_taomt")
+text = "Quit
+"
+
+[connection signal="pressed" from="UI/Control/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="UI/Control/StartButton2" to="." method="_on_start_button_2_pressed"]

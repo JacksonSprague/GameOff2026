@@ -2,18 +2,31 @@
 extends Node3D
 class_name MainGame
 
-var in_game: bool = false
-@export var player_ref: PLAYER
-@onready var click: AudioStreamPlayer3D = $Click
+const SCREEN_GAME := 0
+const SCREEN_CAMERA := 1
+const SCREEN_HOMEWORK := 2
 
+var in_game: bool = false
+var current_screen_mode: int = SCREEN_GAME
+
+@export var player_ref: PLAYER
+
+@onready var click: AudioStreamPlayer3D = $Click
 @onready var jumpscare_2: AudioStreamPlayer3D = $JUMPSCARE2
 
 @export_group("Screen Transition")
 @export var slide_duration: float = 0.4
+
 @onready var jumpscare: AudioStreamPlayer3D = $JUMPSCARE
 
 @export_group("Game Camera Zoom")
 @export var game_zoom_step: float = 0.2
+
+@export_group("Away Timer")
+@export var away_timer_seconds: float = 10.0
+@export var game_safe_time: float = 3.0
+@export var timeout_scene: PackedScene
+
 @onready var game_music: AudioStreamPlayer3D = $Game_Music
 @onready var cam_music: AudioStreamPlayer3D = $Cam_Music
 @onready var cam_static_long: AudioStreamPlayer3D = $Cam_Static_long
@@ -42,6 +55,18 @@ var in_game: bool = false
 
 var camera_indicators: Array[Label] = []
 
+var homework_viewport: SubViewport
+var homework_image: Texture2D
+
+var camera_timer_label: Label
+var homework_timer_label: Label
+
+var away_time_left: float = 10.0
+var away_timer_active: bool = false
+var game_safe_time_left: float = 0.0
+var game_safe_timer_active: bool = false
+var timeout_triggered: bool = false
+
 var current_camera_index: int = 0
 var monitor_open: bool = false
 var game_started: bool = false
@@ -66,12 +91,17 @@ var secret_character_unlocked: bool = false
 
 
 func _ready() -> void:
+	away_time_left = away_timer_seconds
+
 	game_viewport.size = Vector2i(1920, 1080)
 	security_viewport.size = Vector2i(1920, 1080)
 
 	game_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	security_viewport.world_3d = get_viewport().world_3d
+
+	create_homework_viewport()
+	create_away_timer_ui()
 
 	cam_music.playing = true
 	game_music.playing = true
@@ -122,9 +152,161 @@ func _ready() -> void:
 
 	update_feed_camera()
 	update_camera_indicators()
+	update_away_timer_display()
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+
+func _process(delta: float) -> void:
+	if timeout_triggered:
+		return
+
+	if current_screen_mode == SCREEN_GAME and game_safe_timer_active:
+		game_safe_time_left -= delta
+
+		if game_safe_time_left <= 0.0:
+			game_safe_time_left = 0.0
+			game_safe_timer_active = false
+			away_time_left = away_timer_seconds
+			update_away_timer_display()
+
+	if away_timer_active:
+		away_time_left -= delta
+		away_time_left = maxf(away_time_left, 0.0)
+
+		update_away_timer_display()
+
+		if away_time_left <= 0.0:
+			_on_away_timer_timeout()
+
+
+func create_away_timer_ui() -> void:
+	var camera_layer := CanvasLayer.new()
+	camera_layer.name = "AwayTimerLayer"
+	camera_layer.layer = 110
+	security_viewport.add_child(camera_layer)
+
+	camera_timer_label = Label.new()
+	camera_timer_label.name = "AwayTimer"
+	camera_timer_label.anchor_left = 1.0
+	camera_timer_label.anchor_right = 0.2
+	camera_timer_label.anchor_top = -0.0
+	camera_timer_label.anchor_bottom = 0.0
+	camera_timer_label.offset_left = -260
+	camera_timer_label.offset_right = -25
+	camera_timer_label.offset_top = -0.0
+	camera_timer_label.offset_bottom = 0.0
+	camera_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	camera_timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	camera_timer_label.add_theme_font_size_override("font_size", 80)
+	camera_timer_label.add_theme_color_override("font_color", Color.WHITE)
+	camera_timer_label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	camera_timer_label.add_theme_constant_override("shadow_offset_x", 3)
+	camera_timer_label.add_theme_constant_override("shadow_offset_y", 3)
+	camera_layer.add_child(camera_timer_label)
+
+	var homework_layer := CanvasLayer.new()
+	homework_layer.name = "AwayTimerLayer"
+	homework_layer.layer = 110
+	homework_viewport.add_child(homework_layer)
+
+	homework_timer_label = Label.new()
+	homework_timer_label.name = "AwayTimer"
+	homework_timer_label.anchor_left = 1.0
+	homework_timer_label.anchor_right = 0.2
+	homework_timer_label.anchor_top = -0.0
+	homework_timer_label.anchor_bottom = 0.0
+	homework_timer_label.offset_left = -260
+	homework_timer_label.offset_right = -25
+	homework_timer_label.offset_top = -0.0
+	homework_timer_label.offset_bottom = 0.0
+	homework_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	homework_timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	homework_timer_label.add_theme_font_size_override("font_size", 80)
+	homework_timer_label.add_theme_color_override("font_color", Color.WHITE)
+	homework_timer_label.add_theme_color_override("font_shadow_color", Color.BLACK)
+	homework_timer_label.add_theme_constant_override("shadow_offset_x", 3)
+	homework_timer_label.add_theme_constant_override("shadow_offset_y", 3)
+	homework_layer.add_child(homework_timer_label)
+
+
+func update_away_timer_display() -> void:
+	var timer_text := "TIME: " + str(ceili(away_time_left))
+
+	if is_instance_valid(camera_timer_label):
+		camera_timer_label.text = timer_text
+
+	if is_instance_valid(homework_timer_label):
+		homework_timer_label.text = timer_text
+
+
+func start_away_timer() -> void:
+	if away_timer_active or timeout_triggered:
+		return
+
+	away_timer_active = true
+	update_away_timer_display()
+
+
+func pause_away_timer() -> void:
+	away_timer_active = false
+
+
+func begin_game_safe_period() -> void:
+	away_timer_active = false
+	game_safe_time_left = game_safe_time
+	game_safe_timer_active = true
+
+
+func cancel_game_safe_period() -> void:
+	game_safe_timer_active = false
+	game_safe_time_left = 0.0
+
+
+func _on_away_timer_timeout() -> void:
+	if timeout_triggered:
+		return
+
+	timeout_triggered = true
+	away_timer_active = false
+	game_safe_timer_active = false
+
+	if timeout_scene == null:
+		push_error("No Timeout Scene assigned in the MainGame Inspector!")
+		return
+
+	get_tree().change_scene_to_packed(timeout_scene)
+
+
+func create_homework_viewport() -> void:
+	homework_viewport = SubViewport.new()
+	homework_viewport.name = "HomeworkViewport"
+	homework_viewport.size = Vector2i(1920, 1080)
+	homework_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	homework_viewport.transparent_bg = false
+
+	add_child(homework_viewport)
+
+	var background := ColorRect.new()
+	background.color = Color.BLACK
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	homework_viewport.add_child(background)
+
+	homework_image = load("res://Homework.jpg") as Texture2D
+
+	if homework_image == null:
+		push_error("Could not load res://Homework.jpg!")
+		return
+
+	var image_display := TextureRect.new()
+	image_display.name = "HomeworkImage"
+	image_display.texture = homework_image
+	image_display.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image_display.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image_display.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	image_display.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	homework_viewport.add_child(image_display)
 
 
 func create_camera_indicator_ui() -> void:
@@ -173,35 +355,21 @@ func create_camera_indicator_ui() -> void:
 		camera_indicators.append(indicator)
 
 
-
 func _input(event: InputEvent) -> void:
-	if transitioning:
+	if transitioning or timeout_triggered:
 		return
 
-	if not game_started and not monitor_open:
+	if not game_started and current_screen_mode == SCREEN_GAME:
 		check_cheat_code(event)
 
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_TAB:
 			click.play()
-
-			if monitor_open:
-				close_monitor()
-				in_game = true
-				game_music.stream_paused = false
-				cam_static_long.stream_paused = true
-				cam_music.stream_paused = true
-			else:
-				open_monitor()
-				in_game = false
-				game_music.stream_paused = true
-				cam_static_long.stream_paused = false
-				cam_music.stream_paused = false
-
+			cycle_screen()
 			get_viewport().set_input_as_handled()
 			return
 
-		if event.keycode == KEY_SPACE and monitor_open:
+		if event.keycode == KEY_SPACE and current_screen_mode == SCREEN_CAMERA:
 			click.play()
 			cam_swap.play()
 			scroll_camera(1)
@@ -209,7 +377,7 @@ func _input(event: InputEvent) -> void:
 			return
 
 	if event is InputEventMouseButton and event.pressed:
-		if not monitor_open and game_started:
+		if current_screen_mode == SCREEN_GAME and game_started:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				forward_game_zoom(game_zoom_step)
 				get_viewport().set_input_as_handled()
@@ -221,9 +389,9 @@ func _input(event: InputEvent) -> void:
 				return
 
 	if event.is_action_pressed("ui_accept"):
-		click.play()
+		if not game_started and current_screen_mode == SCREEN_GAME:
+			click.play()
 
-		if not game_started:
 			var main_menu = game_viewport.get_node_or_null("MainMenu2D")
 
 			if main_menu != null:
@@ -233,6 +401,74 @@ func _input(event: InputEvent) -> void:
 				main_menu._on_enter_pressed()
 
 			get_viewport().set_input_as_handled()
+
+
+func cycle_screen() -> void:
+	var next_mode := (current_screen_mode + 1) % 3
+	set_screen_mode(next_mode)
+
+
+func set_screen_mode(mode: int) -> void:
+	if transitioning or timeout_triggered:
+		return
+
+	if mode == current_screen_mode:
+		return
+
+	if mode == SCREEN_GAME:
+		cancel_game_safe_period()
+		pause_away_timer()
+		begin_game_safe_period()
+	else:
+		if current_screen_mode == SCREEN_GAME:
+			cancel_game_safe_period()
+
+		start_away_timer()
+
+	current_screen_mode = mode
+
+	camera_ui.visible = mode == SCREEN_CAMERA
+	static_transition.visible = false
+	static_transition.stop()
+
+	monitor_open = mode == SCREEN_CAMERA
+	in_game = mode == SCREEN_GAME
+
+	var target_texture: Texture2D
+
+	if mode == SCREEN_GAME:
+		target_texture = game_viewport.get_texture()
+
+		game_music.stream_paused = false
+		cam_music.stream_paused = true
+		cam_static_long.stream_paused = true
+
+	elif mode == SCREEN_CAMERA:
+		target_texture = security_viewport.get_texture()
+
+		game_music.stream_paused = true
+		cam_music.stream_paused = false
+		cam_static_long.stream_paused = false
+
+		update_feed_camera()
+		update_camera_indicators()
+
+	elif mode == SCREEN_HOMEWORK:
+		target_texture = homework_viewport.get_texture()
+
+		game_music.stream_paused = true
+		cam_music.stream_paused = true
+		cam_static_long.stream_paused = true
+
+	var direction := 1.0
+
+	if mode == SCREEN_GAME:
+		direction = -1.0
+
+	await slide_to(target_texture, direction)
+
+	if mode != SCREEN_GAME:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func check_cheat_code(event: InputEvent) -> void:
@@ -335,38 +571,11 @@ func scroll_camera(direction: int) -> void:
 
 
 func open_monitor() -> void:
-	if transitioning:
-		return
-
-	monitor_open = true
-	camera_ui.visible = true
-
-	update_feed_camera()
-	update_camera_indicators()
-
-	await slide_to(
-		security_viewport.get_texture(),
-		1.0
-	)
+	set_screen_mode(SCREEN_CAMERA)
 
 
 func close_monitor() -> void:
-	if transitioning:
-		return
-
-	monitor_open = false
-
-	static_transition.stop()
-	static_transition.visible = false
-
-	await slide_to(
-		game_viewport.get_texture(),
-		-1.0
-	)
-
-	camera_ui.visible = false
-
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	set_screen_mode(SCREEN_GAME)
 
 
 func update_feed_camera() -> void:
