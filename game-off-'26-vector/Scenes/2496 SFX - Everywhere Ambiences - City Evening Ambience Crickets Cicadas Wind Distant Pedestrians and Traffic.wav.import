@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bwykboe0e3lgi"
+path="res://.godot/imported/2496 SFX - Everywhere Ambiences - City Evening Ambience Crickets Cicadas Wind Distant Pedestrians and Traffic.wav-baa0afe535dcf3ea019b7ba9303926a0.sample"
+
+[deps]
+
+source_file="res://Scenes/2496 SFX - Everywhere Ambiences - City Evening Ambience Crickets Cicadas Wind Distant Pedestrians and Traffic.wav"
+dest_files=["res://.godot/imported/2496 SFX - Everywhere Ambiences - City Evening Ambience Crickets Cicadas Wind Distant Pedestrians and Traffic.wav-baa0afe535dcf3ea019b7ba9303926a0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

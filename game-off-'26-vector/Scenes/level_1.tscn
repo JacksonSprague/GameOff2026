@@ -427,6 +427,7 @@ position = Vector2(-323, 325)
 scale = Vector2(3.77, 3.77)
 
 [node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("8_oovug")]
+visible = true
 position = Vector2(123.99997, 530)
 scale = Vector2(0.73, 0.73)
 minimum_leap_horizontal = 150.0

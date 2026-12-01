@@ -17,6 +17,10 @@
 [ext_resource type="AudioStream" uid="uid://rehpjm6rcqea" path="res://Assets/3d Models/House1.0/new_audio_stream_8wav.res" id="13_vc8et"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_metfq"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.054212324, 0.11722853, 0.19681734, 1)
+ground_bottom_color = Color(0.0068294406, 0.03320326, 1.504086e-09, 1)
+ground_horizon_color = Color(0.06452902, 0.11764706, 0.026226236, 1)
 
 [sub_resource type="Sky" id="Sky_6syyc"]
 sky_material = SubResource("ProceduralSkyMaterial_metfq")
@@ -24,6 +28,7 @@ sky_material = SubResource("ProceduralSkyMaterial_metfq")
 [sub_resource type="Environment" id="Environment_metfq"]
 background_mode = 2
 sky = SubResource("Sky_6syyc")
+sky_rotation = Vector3(0, 2.984513, 0)
 ambient_light_source = 2
 ambient_light_color = Color(0.20871013, 0.20871016, 0.20871013, 1)
 tonemap_mode = 2
@@ -190,7 +195,6 @@ mesh = SubResource("PlaneMesh_drbsq")
 
 [node name="Roof" type="MeshInstance3D" parent="." unique_id=1044434009]
 transform = Transform3D(0.9980151, 0, 0, 0, 0.9980151, 0, 0, 0, 0.9980151, 0.25317574, 4.393241, 13.273953)
-visible = false
 mesh = SubResource("BoxMesh_drbsq")
 
 [node name="Parent 1" parent="." unique_id=1759237497 node_paths=PackedStringArray("player", "GAME", "current_location") instance=ExtResource("6_ykp4j")]

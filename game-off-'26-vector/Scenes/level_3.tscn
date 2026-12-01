@@ -434,6 +434,7 @@ process_mode = 3
 stream = ExtResource("19_5l2vs")
 
 [node name="Jimothee" parent="." unique_id=1817109845 instance=ExtResource("20_8kdlr")]
+visible = true
 position = Vector2(-251.99997, 368.00006)
 scale = Vector2(0.73, 0.73)
 minimum_leap_horizontal = 150.0
